@@ -82,6 +82,7 @@ describe("hall of fame", () => {
 		expect(entry.members).toEqual([
 			{
 				speciesId: 16,
+				formId: null,
 				speciesName: "Pidgey",
 				nickname: "Birdie",
 				types: ["normal", "flying"],
@@ -89,6 +90,7 @@ describe("hall of fame", () => {
 			},
 			{
 				speciesId: 129,
+				formId: null,
 				speciesName: "Magikarp",
 				nickname: "Splash",
 				types: ["water"],

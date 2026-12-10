@@ -1,0 +1,2294 @@
+[
+	{
+		"id": 10031,
+		"speciesId": 386,
+		"slug": "deoxys-attack",
+		"name": "Attack Deoxys",
+		"formName": "Attack Forme",
+		"types": [
+			"psychic"
+		],
+		"hp": 50,
+		"attack": 180,
+		"defense": 20,
+		"specialAttack": 180,
+		"specialDefense": 20,
+		"speed": 150
+	},
+	{
+		"id": 10032,
+		"speciesId": 386,
+		"slug": "deoxys-defense",
+		"name": "Defense Deoxys",
+		"formName": "Defense Forme",
+		"types": [
+			"psychic"
+		],
+		"hp": 50,
+		"attack": 70,
+		"defense": 160,
+		"specialAttack": 70,
+		"specialDefense": 160,
+		"speed": 90
+	},
+	{
+		"id": 10033,
+		"speciesId": 386,
+		"slug": "deoxys-speed",
+		"name": "Speed Deoxys",
+		"formName": "Speed Forme",
+		"types": [
+			"psychic"
+		],
+		"hp": 50,
+		"attack": 95,
+		"defense": 90,
+		"specialAttack": 95,
+		"specialDefense": 90,
+		"speed": 180
+	},
+	{
+		"id": 10036,
+		"speciesId": 413,
+		"slug": "wormadam-sandy",
+		"name": "Sandy Wormadam",
+		"formName": "Sandy Cloak",
+		"types": [
+			"bug",
+			"ground"
+		],
+		"hp": 60,
+		"attack": 79,
+		"defense": 105,
+		"specialAttack": 59,
+		"specialDefense": 85,
+		"speed": 36
+	},
+	{
+		"id": 10037,
+		"speciesId": 413,
+		"slug": "wormadam-trash",
+		"name": "Trash Wormadam",
+		"formName": "Trash Cloak",
+		"types": [
+			"bug",
+			"steel"
+		],
+		"hp": 60,
+		"attack": 69,
+		"defense": 95,
+		"specialAttack": 69,
+		"specialDefense": 95,
+		"speed": 36
+	},
+	{
+		"id": 10041,
+		"speciesId": 493,
+		"slug": "arceus-bug",
+		"name": "Bug Arceus",
+		"formName": "Bug Type",
+		"types": [
+			"bug"
+		],
+		"hp": 120,
+		"attack": 120,
+		"defense": 120,
+		"specialAttack": 120,
+		"specialDefense": 120,
+		"speed": 120
+	},
+	{
+		"id": 10042,
+		"speciesId": 493,
+		"slug": "arceus-dark",
+		"name": "Dark Arceus",
+		"formName": "Dark Type",
+		"types": [
+			"dark"
+		],
+		"hp": 120,
+		"attack": 120,
+		"defense": 120,
+		"specialAttack": 120,
+		"specialDefense": 120,
+		"speed": 120
+	},
+	{
+		"id": 10043,
+		"speciesId": 493,
+		"slug": "arceus-dragon",
+		"name": "Dragon Arceus",
+		"formName": "Dragon Type",
+		"types": [
+			"dragon"
+		],
+		"hp": 120,
+		"attack": 120,
+		"defense": 120,
+		"specialAttack": 120,
+		"specialDefense": 120,
+		"speed": 120
+	},
+	{
+		"id": 10044,
+		"speciesId": 493,
+		"slug": "arceus-electric",
+		"name": "Electric Arceus",
+		"formName": "Electric Type",
+		"types": [
+			"electric"
+		],
+		"hp": 120,
+		"attack": 120,
+		"defense": 120,
+		"specialAttack": 120,
+		"specialDefense": 120,
+		"speed": 120
+	},
+	{
+		"id": 10045,
+		"speciesId": 493,
+		"slug": "arceus-fighting",
+		"name": "Fighting Arceus",
+		"formName": "Fighting Type",
+		"types": [
+			"fighting"
+		],
+		"hp": 120,
+		"attack": 120,
+		"defense": 120,
+		"specialAttack": 120,
+		"specialDefense": 120,
+		"speed": 120
+	},
+	{
+		"id": 10046,
+		"speciesId": 493,
+		"slug": "arceus-fire",
+		"name": "Fire Arceus",
+		"formName": "Fire Type",
+		"types": [
+			"fire"
+		],
+		"hp": 120,
+		"attack": 120,
+		"defense": 120,
+		"specialAttack": 120,
+		"specialDefense": 120,
+		"speed": 120
+	},
+	{
+		"id": 10047,
+		"speciesId": 493,
+		"slug": "arceus-flying",
+		"name": "Flying Arceus",
+		"formName": "Flying Type",
+		"types": [
+			"flying"
+		],
+		"hp": 120,
+		"attack": 120,
+		"defense": 120,
+		"specialAttack": 120,
+		"specialDefense": 120,
+		"speed": 120
+	},
+	{
+		"id": 10048,
+		"speciesId": 493,
+		"slug": "arceus-ghost",
+		"name": "Ghost Arceus",
+		"formName": "Ghost Type",
+		"types": [
+			"ghost"
+		],
+		"hp": 120,
+		"attack": 120,
+		"defense": 120,
+		"specialAttack": 120,
+		"specialDefense": 120,
+		"speed": 120
+	},
+	{
+		"id": 10049,
+		"speciesId": 493,
+		"slug": "arceus-grass",
+		"name": "Grass Arceus",
+		"formName": "Grass Type",
+		"types": [
+			"grass"
+		],
+		"hp": 120,
+		"attack": 120,
+		"defense": 120,
+		"specialAttack": 120,
+		"specialDefense": 120,
+		"speed": 120
+	},
+	{
+		"id": 10050,
+		"speciesId": 493,
+		"slug": "arceus-ground",
+		"name": "Ground Arceus",
+		"formName": "Ground Type",
+		"types": [
+			"ground"
+		],
+		"hp": 120,
+		"attack": 120,
+		"defense": 120,
+		"specialAttack": 120,
+		"specialDefense": 120,
+		"speed": 120
+	},
+	{
+		"id": 10051,
+		"speciesId": 493,
+		"slug": "arceus-ice",
+		"name": "Ice Arceus",
+		"formName": "Ice Type",
+		"types": [
+			"ice"
+		],
+		"hp": 120,
+		"attack": 120,
+		"defense": 120,
+		"specialAttack": 120,
+		"specialDefense": 120,
+		"speed": 120
+	},
+	{
+		"id": 10052,
+		"speciesId": 493,
+		"slug": "arceus-poison",
+		"name": "Poison Arceus",
+		"formName": "Poison Type",
+		"types": [
+			"poison"
+		],
+		"hp": 120,
+		"attack": 120,
+		"defense": 120,
+		"specialAttack": 120,
+		"specialDefense": 120,
+		"speed": 120
+	},
+	{
+		"id": 10053,
+		"speciesId": 493,
+		"slug": "arceus-psychic",
+		"name": "Psychic Arceus",
+		"formName": "Psychic Type",
+		"types": [
+			"psychic"
+		],
+		"hp": 120,
+		"attack": 120,
+		"defense": 120,
+		"specialAttack": 120,
+		"specialDefense": 120,
+		"speed": 120
+	},
+	{
+		"id": 10054,
+		"speciesId": 493,
+		"slug": "arceus-rock",
+		"name": "Rock Arceus",
+		"formName": "Rock Type",
+		"types": [
+			"rock"
+		],
+		"hp": 120,
+		"attack": 120,
+		"defense": 120,
+		"specialAttack": 120,
+		"specialDefense": 120,
+		"speed": 120
+	},
+	{
+		"id": 10055,
+		"speciesId": 493,
+		"slug": "arceus-steel",
+		"name": "Steel Arceus",
+		"formName": "Steel Type",
+		"types": [
+			"steel"
+		],
+		"hp": 120,
+		"attack": 120,
+		"defense": 120,
+		"specialAttack": 120,
+		"specialDefense": 120,
+		"speed": 120
+	},
+	{
+		"id": 10056,
+		"speciesId": 493,
+		"slug": "arceus-water",
+		"name": "Water Arceus",
+		"formName": "Water Type",
+		"types": [
+			"water"
+		],
+		"hp": 120,
+		"attack": 120,
+		"defense": 120,
+		"specialAttack": 120,
+		"specialDefense": 120,
+		"speed": 120
+	},
+	{
+		"id": 10058,
+		"speciesId": 479,
+		"slug": "rotom-heat",
+		"name": "Heat Rotom",
+		"formName": "Heat Rotom",
+		"types": [
+			"electric",
+			"fire"
+		],
+		"hp": 50,
+		"attack": 65,
+		"defense": 107,
+		"specialAttack": 105,
+		"specialDefense": 107,
+		"speed": 86
+	},
+	{
+		"id": 10059,
+		"speciesId": 479,
+		"slug": "rotom-wash",
+		"name": "Wash Rotom",
+		"formName": "Wash Rotom",
+		"types": [
+			"electric",
+			"water"
+		],
+		"hp": 50,
+		"attack": 65,
+		"defense": 107,
+		"specialAttack": 105,
+		"specialDefense": 107,
+		"speed": 86
+	},
+	{
+		"id": 10060,
+		"speciesId": 479,
+		"slug": "rotom-frost",
+		"name": "Frost Rotom",
+		"formName": "Frost Rotom",
+		"types": [
+			"electric",
+			"ice"
+		],
+		"hp": 50,
+		"attack": 65,
+		"defense": 107,
+		"specialAttack": 105,
+		"specialDefense": 107,
+		"speed": 86
+	},
+	{
+		"id": 10061,
+		"speciesId": 479,
+		"slug": "rotom-fan",
+		"name": "Fan Rotom",
+		"formName": "Fan Rotom",
+		"types": [
+			"electric",
+			"flying"
+		],
+		"hp": 50,
+		"attack": 65,
+		"defense": 107,
+		"specialAttack": 105,
+		"specialDefense": 107,
+		"speed": 86
+	},
+	{
+		"id": 10062,
+		"speciesId": 479,
+		"slug": "rotom-mow",
+		"name": "Mow Rotom",
+		"formName": "Mow Rotom",
+		"types": [
+			"electric",
+			"grass"
+		],
+		"hp": 50,
+		"attack": 65,
+		"defense": 107,
+		"specialAttack": 105,
+		"specialDefense": 107,
+		"speed": 86
+	},
+	{
+		"id": 10063,
+		"speciesId": 487,
+		"slug": "giratina-origin",
+		"name": "Origin Giratina",
+		"formName": "Origin Forme",
+		"types": [
+			"ghost",
+			"dragon"
+		],
+		"hp": 150,
+		"attack": 120,
+		"defense": 100,
+		"specialAttack": 120,
+		"specialDefense": 100,
+		"speed": 90
+	},
+	{
+		"id": 10064,
+		"speciesId": 492,
+		"slug": "shaymin-sky",
+		"name": "Sky Shaymin",
+		"formName": "Sky Forme",
+		"types": [
+			"grass",
+			"flying"
+		],
+		"hp": 100,
+		"attack": 103,
+		"defense": 75,
+		"specialAttack": 120,
+		"specialDefense": 75,
+		"speed": 127
+	},
+	{
+		"id": 10079,
+		"speciesId": 641,
+		"slug": "tornadus-therian",
+		"name": "Therian Tornadus",
+		"formName": "Therian Forme",
+		"types": [
+			"flying"
+		],
+		"hp": 79,
+		"attack": 100,
+		"defense": 80,
+		"specialAttack": 110,
+		"specialDefense": 90,
+		"speed": 121
+	},
+	{
+		"id": 10080,
+		"speciesId": 642,
+		"slug": "thundurus-therian",
+		"name": "Therian Thundurus",
+		"formName": "Therian Forme",
+		"types": [
+			"electric",
+			"flying"
+		],
+		"hp": 79,
+		"attack": 105,
+		"defense": 70,
+		"specialAttack": 145,
+		"specialDefense": 80,
+		"speed": 101
+	},
+	{
+		"id": 10081,
+		"speciesId": 645,
+		"slug": "landorus-therian",
+		"name": "Therian Landorus",
+		"formName": "Therian Forme",
+		"types": [
+			"ground",
+			"flying"
+		],
+		"hp": 89,
+		"attack": 145,
+		"defense": 90,
+		"specialAttack": 105,
+		"specialDefense": 80,
+		"speed": 91
+	},
+	{
+		"id": 10082,
+		"speciesId": 646,
+		"slug": "kyurem-black",
+		"name": "Black Kyurem",
+		"formName": "Black Kyurem",
+		"types": [
+			"dragon",
+			"ice"
+		],
+		"hp": 125,
+		"attack": 170,
+		"defense": 100,
+		"specialAttack": 120,
+		"specialDefense": 90,
+		"speed": 95
+	},
+	{
+		"id": 10083,
+		"speciesId": 646,
+		"slug": "kyurem-white",
+		"name": "White Kyurem",
+		"formName": "White Kyurem",
+		"types": [
+			"dragon",
+			"ice"
+		],
+		"hp": 125,
+		"attack": 120,
+		"defense": 90,
+		"specialAttack": 170,
+		"specialDefense": 100,
+		"speed": 95
+	},
+	{
+		"id": 10085,
+		"speciesId": 493,
+		"slug": "arceus-fairy",
+		"name": "Fairy Arceus",
+		"formName": "Fairy Type",
+		"types": [
+			"fairy"
+		],
+		"hp": 120,
+		"attack": 120,
+		"defense": 120,
+		"specialAttack": 120,
+		"specialDefense": 120,
+		"speed": 120
+	},
+	{
+		"id": 10126,
+		"speciesId": 710,
+		"slug": "pumpkaboo-small",
+		"name": "Small Pumpkaboo",
+		"formName": "Small Size",
+		"types": [
+			"ghost",
+			"grass"
+		],
+		"hp": 44,
+		"attack": 66,
+		"defense": 70,
+		"specialAttack": 44,
+		"specialDefense": 55,
+		"speed": 56
+	},
+	{
+		"id": 10127,
+		"speciesId": 710,
+		"slug": "pumpkaboo-large",
+		"name": "Large Pumpkaboo",
+		"formName": "Large Size",
+		"types": [
+			"ghost",
+			"grass"
+		],
+		"hp": 54,
+		"attack": 66,
+		"defense": 70,
+		"specialAttack": 44,
+		"specialDefense": 55,
+		"speed": 46
+	},
+	{
+		"id": 10128,
+		"speciesId": 710,
+		"slug": "pumpkaboo-super",
+		"name": "Super Pumpkaboo",
+		"formName": "Super Size",
+		"types": [
+			"ghost",
+			"grass"
+		],
+		"hp": 59,
+		"attack": 66,
+		"defense": 70,
+		"specialAttack": 44,
+		"specialDefense": 55,
+		"speed": 41
+	},
+	{
+		"id": 10129,
+		"speciesId": 711,
+		"slug": "gourgeist-small",
+		"name": "Small Gourgeist",
+		"formName": "Small Size",
+		"types": [
+			"ghost",
+			"grass"
+		],
+		"hp": 55,
+		"attack": 85,
+		"defense": 122,
+		"specialAttack": 58,
+		"specialDefense": 75,
+		"speed": 99
+	},
+	{
+		"id": 10130,
+		"speciesId": 711,
+		"slug": "gourgeist-large",
+		"name": "Large Gourgeist",
+		"formName": "Large Size",
+		"types": [
+			"ghost",
+			"grass"
+		],
+		"hp": 75,
+		"attack": 95,
+		"defense": 122,
+		"specialAttack": 58,
+		"specialDefense": 75,
+		"speed": 69
+	},
+	{
+		"id": 10131,
+		"speciesId": 711,
+		"slug": "gourgeist-super",
+		"name": "Super Gourgeist",
+		"formName": "Super Size",
+		"types": [
+			"ghost",
+			"grass"
+		],
+		"hp": 85,
+		"attack": 100,
+		"defense": 122,
+		"specialAttack": 58,
+		"specialDefense": 75,
+		"speed": 54
+	},
+	{
+		"id": 10163,
+		"speciesId": 670,
+		"slug": "floette-eternal",
+		"name": "Eternal Floette",
+		"formName": "Eternal Flower",
+		"types": [
+			"fairy"
+		],
+		"hp": 74,
+		"attack": 65,
+		"defense": 67,
+		"specialAttack": 125,
+		"specialDefense": 128,
+		"speed": 92
+	},
+	{
+		"id": 10188,
+		"speciesId": 720,
+		"slug": "hoopa-unbound",
+		"name": "Hoopa Unbound",
+		"formName": "Hoopa Unbound",
+		"types": [
+			"psychic",
+			"dark"
+		],
+		"hp": 80,
+		"attack": 160,
+		"defense": 60,
+		"specialAttack": 170,
+		"specialDefense": 130,
+		"speed": 80
+	},
+	{
+		"id": 10193,
+		"speciesId": 19,
+		"slug": "rattata-alola",
+		"name": "Alolan Rattata",
+		"formName": "Alolan Form",
+		"types": [
+			"dark",
+			"normal"
+		],
+		"hp": 30,
+		"attack": 56,
+		"defense": 35,
+		"specialAttack": 25,
+		"specialDefense": 35,
+		"speed": 72
+	},
+	{
+		"id": 10194,
+		"speciesId": 20,
+		"slug": "raticate-alola",
+		"name": "Alolan Raticate",
+		"formName": "Alolan Form",
+		"types": [
+			"dark",
+			"normal"
+		],
+		"hp": 75,
+		"attack": 71,
+		"defense": 70,
+		"specialAttack": 40,
+		"specialDefense": 80,
+		"speed": 77
+	},
+	{
+		"id": 10202,
+		"speciesId": 26,
+		"slug": "raichu-alola",
+		"name": "Alolan Raichu",
+		"formName": "Alolan Form",
+		"types": [
+			"electric",
+			"psychic"
+		],
+		"hp": 60,
+		"attack": 85,
+		"defense": 50,
+		"specialAttack": 95,
+		"specialDefense": 85,
+		"speed": 110
+	},
+	{
+		"id": 10203,
+		"speciesId": 27,
+		"slug": "sandshrew-alola",
+		"name": "Alolan Sandshrew",
+		"formName": "Alolan Form",
+		"types": [
+			"ice",
+			"steel"
+		],
+		"hp": 50,
+		"attack": 75,
+		"defense": 90,
+		"specialAttack": 10,
+		"specialDefense": 35,
+		"speed": 40
+	},
+	{
+		"id": 10204,
+		"speciesId": 28,
+		"slug": "sandslash-alola",
+		"name": "Alolan Sandslash",
+		"formName": "Alolan Form",
+		"types": [
+			"ice",
+			"steel"
+		],
+		"hp": 75,
+		"attack": 100,
+		"defense": 120,
+		"specialAttack": 25,
+		"specialDefense": 65,
+		"speed": 65
+	},
+	{
+		"id": 10205,
+		"speciesId": 37,
+		"slug": "vulpix-alola",
+		"name": "Alolan Vulpix",
+		"formName": "Alolan Form",
+		"types": [
+			"ice"
+		],
+		"hp": 38,
+		"attack": 41,
+		"defense": 40,
+		"specialAttack": 50,
+		"specialDefense": 65,
+		"speed": 65
+	},
+	{
+		"id": 10206,
+		"speciesId": 38,
+		"slug": "ninetales-alola",
+		"name": "Alolan Ninetales",
+		"formName": "Alolan Form",
+		"types": [
+			"ice",
+			"fairy"
+		],
+		"hp": 73,
+		"attack": 67,
+		"defense": 75,
+		"specialAttack": 81,
+		"specialDefense": 100,
+		"speed": 109
+	},
+	{
+		"id": 10207,
+		"speciesId": 50,
+		"slug": "diglett-alola",
+		"name": "Alolan Diglett",
+		"formName": "Alolan Form",
+		"types": [
+			"ground",
+			"steel"
+		],
+		"hp": 10,
+		"attack": 55,
+		"defense": 30,
+		"specialAttack": 35,
+		"specialDefense": 45,
+		"speed": 90
+	},
+	{
+		"id": 10208,
+		"speciesId": 51,
+		"slug": "dugtrio-alola",
+		"name": "Alolan Dugtrio",
+		"formName": "Alolan Form",
+		"types": [
+			"ground",
+			"steel"
+		],
+		"hp": 35,
+		"attack": 100,
+		"defense": 60,
+		"specialAttack": 50,
+		"specialDefense": 70,
+		"speed": 110
+	},
+	{
+		"id": 10209,
+		"speciesId": 52,
+		"slug": "meowth-alola",
+		"name": "Alolan Meowth",
+		"formName": "Alolan Form",
+		"types": [
+			"dark"
+		],
+		"hp": 40,
+		"attack": 35,
+		"defense": 35,
+		"specialAttack": 50,
+		"specialDefense": 40,
+		"speed": 90
+	},
+	{
+		"id": 10210,
+		"speciesId": 53,
+		"slug": "persian-alola",
+		"name": "Alolan Persian",
+		"formName": "Alolan Form",
+		"types": [
+			"dark"
+		],
+		"hp": 65,
+		"attack": 60,
+		"defense": 60,
+		"specialAttack": 75,
+		"specialDefense": 65,
+		"speed": 115
+	},
+	{
+		"id": 10211,
+		"speciesId": 74,
+		"slug": "geodude-alola",
+		"name": "Alolan Geodude",
+		"formName": "Alolan Form",
+		"types": [
+			"rock",
+			"electric"
+		],
+		"hp": 40,
+		"attack": 80,
+		"defense": 100,
+		"specialAttack": 30,
+		"specialDefense": 30,
+		"speed": 20
+	},
+	{
+		"id": 10212,
+		"speciesId": 75,
+		"slug": "graveler-alola",
+		"name": "Alolan Graveler",
+		"formName": "Alolan Form",
+		"types": [
+			"rock",
+			"electric"
+		],
+		"hp": 55,
+		"attack": 95,
+		"defense": 115,
+		"specialAttack": 45,
+		"specialDefense": 45,
+		"speed": 35
+	},
+	{
+		"id": 10213,
+		"speciesId": 76,
+		"slug": "golem-alola",
+		"name": "Alolan Golem",
+		"formName": "Alolan Form",
+		"types": [
+			"rock",
+			"electric"
+		],
+		"hp": 80,
+		"attack": 120,
+		"defense": 130,
+		"specialAttack": 55,
+		"specialDefense": 65,
+		"speed": 45
+	},
+	{
+		"id": 10214,
+		"speciesId": 88,
+		"slug": "grimer-alola",
+		"name": "Alolan Grimer",
+		"formName": "Alolan Form",
+		"types": [
+			"poison",
+			"dark"
+		],
+		"hp": 80,
+		"attack": 80,
+		"defense": 50,
+		"specialAttack": 40,
+		"specialDefense": 50,
+		"speed": 25
+	},
+	{
+		"id": 10215,
+		"speciesId": 89,
+		"slug": "muk-alola",
+		"name": "Alolan Muk",
+		"formName": "Alolan Form",
+		"types": [
+			"poison",
+			"dark"
+		],
+		"hp": 105,
+		"attack": 105,
+		"defense": 75,
+		"specialAttack": 65,
+		"specialDefense": 100,
+		"speed": 50
+	},
+	{
+		"id": 10216,
+		"speciesId": 103,
+		"slug": "exeggutor-alola",
+		"name": "Alolan Exeggutor",
+		"formName": "Alolan Form",
+		"types": [
+			"grass",
+			"dragon"
+		],
+		"hp": 95,
+		"attack": 105,
+		"defense": 85,
+		"specialAttack": 125,
+		"specialDefense": 75,
+		"speed": 45
+	},
+	{
+		"id": 10217,
+		"speciesId": 105,
+		"slug": "marowak-alola",
+		"name": "Alolan Marowak",
+		"formName": "Alolan Form",
+		"types": [
+			"fire",
+			"ghost"
+		],
+		"hp": 60,
+		"attack": 80,
+		"defense": 110,
+		"specialAttack": 50,
+		"specialDefense": 80,
+		"speed": 45
+	},
+	{
+		"id": 10220,
+		"speciesId": 718,
+		"slug": "zygarde-10-power-construct",
+		"name": "10% Zygarde",
+		"formName": "10% Forme",
+		"types": [
+			"dragon",
+			"ground"
+		],
+		"hp": 54,
+		"attack": 100,
+		"defense": 71,
+		"specialAttack": 61,
+		"specialDefense": 85,
+		"speed": 115
+	},
+	{
+		"id": 10225,
+		"speciesId": 741,
+		"slug": "oricorio-pom-pom",
+		"name": "Pom-pom Oricorio",
+		"formName": "Pom-Pom Style",
+		"types": [
+			"electric",
+			"flying"
+		],
+		"hp": 75,
+		"attack": 70,
+		"defense": 70,
+		"specialAttack": 98,
+		"specialDefense": 70,
+		"speed": 93
+	},
+	{
+		"id": 10226,
+		"speciesId": 741,
+		"slug": "oricorio-pau",
+		"name": "Pa’u Oricorio",
+		"formName": "Pa’u Style",
+		"types": [
+			"psychic",
+			"flying"
+		],
+		"hp": 75,
+		"attack": 70,
+		"defense": 70,
+		"specialAttack": 98,
+		"specialDefense": 70,
+		"speed": 93
+	},
+	{
+		"id": 10227,
+		"speciesId": 741,
+		"slug": "oricorio-sensu",
+		"name": "Sensu Oricorio",
+		"formName": "Sensu Style",
+		"types": [
+			"ghost",
+			"flying"
+		],
+		"hp": 75,
+		"attack": 70,
+		"defense": 70,
+		"specialAttack": 98,
+		"specialDefense": 70,
+		"speed": 93
+	},
+	{
+		"id": 10228,
+		"speciesId": 745,
+		"slug": "lycanroc-midnight",
+		"name": "Midnight Lycanroc",
+		"formName": "Midnight Form",
+		"types": [
+			"rock"
+		],
+		"hp": 85,
+		"attack": 115,
+		"defense": 75,
+		"specialAttack": 55,
+		"specialDefense": 75,
+		"speed": 82
+	},
+	{
+		"id": 10232,
+		"speciesId": 773,
+		"slug": "silvally-fighting",
+		"name": "Silvally (Type: Fighting)",
+		"formName": "Type: Fighting",
+		"types": [
+			"fighting"
+		],
+		"hp": 95,
+		"attack": 95,
+		"defense": 95,
+		"specialAttack": 95,
+		"specialDefense": 95,
+		"speed": 95
+	},
+	{
+		"id": 10233,
+		"speciesId": 773,
+		"slug": "silvally-flying",
+		"name": "Silvally (Type: Flying)",
+		"formName": "Type: Flying",
+		"types": [
+			"flying"
+		],
+		"hp": 95,
+		"attack": 95,
+		"defense": 95,
+		"specialAttack": 95,
+		"specialDefense": 95,
+		"speed": 95
+	},
+	{
+		"id": 10234,
+		"speciesId": 773,
+		"slug": "silvally-poison",
+		"name": "Silvally (Type: Poison)",
+		"formName": "Type: Poison",
+		"types": [
+			"poison"
+		],
+		"hp": 95,
+		"attack": 95,
+		"defense": 95,
+		"specialAttack": 95,
+		"specialDefense": 95,
+		"speed": 95
+	},
+	{
+		"id": 10235,
+		"speciesId": 773,
+		"slug": "silvally-ground",
+		"name": "Silvally (Type: Ground)",
+		"formName": "Type: Ground",
+		"types": [
+			"ground"
+		],
+		"hp": 95,
+		"attack": 95,
+		"defense": 95,
+		"specialAttack": 95,
+		"specialDefense": 95,
+		"speed": 95
+	},
+	{
+		"id": 10236,
+		"speciesId": 773,
+		"slug": "silvally-rock",
+		"name": "Silvally (Type: Rock)",
+		"formName": "Type: Rock",
+		"types": [
+			"rock"
+		],
+		"hp": 95,
+		"attack": 95,
+		"defense": 95,
+		"specialAttack": 95,
+		"specialDefense": 95,
+		"speed": 95
+	},
+	{
+		"id": 10237,
+		"speciesId": 773,
+		"slug": "silvally-bug",
+		"name": "Silvally (Type: Bug)",
+		"formName": "Type: Bug",
+		"types": [
+			"bug"
+		],
+		"hp": 95,
+		"attack": 95,
+		"defense": 95,
+		"specialAttack": 95,
+		"specialDefense": 95,
+		"speed": 95
+	},
+	{
+		"id": 10238,
+		"speciesId": 773,
+		"slug": "silvally-ghost",
+		"name": "Silvally (Type: Ghost)",
+		"formName": "Type: Ghost",
+		"types": [
+			"ghost"
+		],
+		"hp": 95,
+		"attack": 95,
+		"defense": 95,
+		"specialAttack": 95,
+		"specialDefense": 95,
+		"speed": 95
+	},
+	{
+		"id": 10239,
+		"speciesId": 773,
+		"slug": "silvally-steel",
+		"name": "Silvally (Type: Steel)",
+		"formName": "Type: Steel",
+		"types": [
+			"steel"
+		],
+		"hp": 95,
+		"attack": 95,
+		"defense": 95,
+		"specialAttack": 95,
+		"specialDefense": 95,
+		"speed": 95
+	},
+	{
+		"id": 10240,
+		"speciesId": 773,
+		"slug": "silvally-fire",
+		"name": "Silvally (Type: Fire)",
+		"formName": "Type: Fire",
+		"types": [
+			"fire"
+		],
+		"hp": 95,
+		"attack": 95,
+		"defense": 95,
+		"specialAttack": 95,
+		"specialDefense": 95,
+		"speed": 95
+	},
+	{
+		"id": 10241,
+		"speciesId": 773,
+		"slug": "silvally-water",
+		"name": "Silvally (Type: Water)",
+		"formName": "Type: Water",
+		"types": [
+			"water"
+		],
+		"hp": 95,
+		"attack": 95,
+		"defense": 95,
+		"specialAttack": 95,
+		"specialDefense": 95,
+		"speed": 95
+	},
+	{
+		"id": 10242,
+		"speciesId": 773,
+		"slug": "silvally-grass",
+		"name": "Silvally (Type: Grass)",
+		"formName": "Type: Grass",
+		"types": [
+			"grass"
+		],
+		"hp": 95,
+		"attack": 95,
+		"defense": 95,
+		"specialAttack": 95,
+		"specialDefense": 95,
+		"speed": 95
+	},
+	{
+		"id": 10243,
+		"speciesId": 773,
+		"slug": "silvally-electric",
+		"name": "Silvally (Type: Electric)",
+		"formName": "Type: Electric",
+		"types": [
+			"electric"
+		],
+		"hp": 95,
+		"attack": 95,
+		"defense": 95,
+		"specialAttack": 95,
+		"specialDefense": 95,
+		"speed": 95
+	},
+	{
+		"id": 10244,
+		"speciesId": 773,
+		"slug": "silvally-psychic",
+		"name": "Silvally (Type: Psychic)",
+		"formName": "Type: Psychic",
+		"types": [
+			"psychic"
+		],
+		"hp": 95,
+		"attack": 95,
+		"defense": 95,
+		"specialAttack": 95,
+		"specialDefense": 95,
+		"speed": 95
+	},
+	{
+		"id": 10245,
+		"speciesId": 773,
+		"slug": "silvally-ice",
+		"name": "Silvally (Type: Ice)",
+		"formName": "Type: Ice",
+		"types": [
+			"ice"
+		],
+		"hp": 95,
+		"attack": 95,
+		"defense": 95,
+		"specialAttack": 95,
+		"specialDefense": 95,
+		"speed": 95
+	},
+	{
+		"id": 10246,
+		"speciesId": 773,
+		"slug": "silvally-dragon",
+		"name": "Silvally (Type: Dragon)",
+		"formName": "Type: Dragon",
+		"types": [
+			"dragon"
+		],
+		"hp": 95,
+		"attack": 95,
+		"defense": 95,
+		"specialAttack": 95,
+		"specialDefense": 95,
+		"speed": 95
+	},
+	{
+		"id": 10247,
+		"speciesId": 773,
+		"slug": "silvally-dark",
+		"name": "Silvally (Type: Dark)",
+		"formName": "Type: Dark",
+		"types": [
+			"dark"
+		],
+		"hp": 95,
+		"attack": 95,
+		"defense": 95,
+		"specialAttack": 95,
+		"specialDefense": 95,
+		"speed": 95
+	},
+	{
+		"id": 10248,
+		"speciesId": 773,
+		"slug": "silvally-fairy",
+		"name": "Silvally (Type: Fairy)",
+		"formName": "Type: Fairy",
+		"types": [
+			"fairy"
+		],
+		"hp": 95,
+		"attack": 95,
+		"defense": 95,
+		"specialAttack": 95,
+		"specialDefense": 95,
+		"speed": 95
+	},
+	{
+		"id": 10311,
+		"speciesId": 745,
+		"slug": "lycanroc-dusk",
+		"name": "Dusk Lycanroc",
+		"formName": "Dusk Form",
+		"types": [
+			"rock"
+		],
+		"hp": 75,
+		"attack": 117,
+		"defense": 65,
+		"specialAttack": 55,
+		"specialDefense": 65,
+		"speed": 110
+	},
+	{
+		"id": 10314,
+		"speciesId": 800,
+		"slug": "necrozma-dusk",
+		"name": "Dusk Necrozma",
+		"formName": "Dusk Mane",
+		"types": [
+			"psychic",
+			"steel"
+		],
+		"hp": 97,
+		"attack": 157,
+		"defense": 127,
+		"specialAttack": 113,
+		"specialDefense": 109,
+		"speed": 77
+	},
+	{
+		"id": 10315,
+		"speciesId": 800,
+		"slug": "necrozma-dawn",
+		"name": "Dawn Necrozma",
+		"formName": "Dawn Wings",
+		"types": [
+			"psychic",
+			"ghost"
+		],
+		"hp": 97,
+		"attack": 113,
+		"defense": 109,
+		"specialAttack": 157,
+		"specialDefense": 127,
+		"speed": 77
+	},
+	{
+		"id": 10320,
+		"speciesId": 52,
+		"slug": "meowth-galar",
+		"name": "Galarian Meowth",
+		"formName": "Galarian Form",
+		"types": [
+			"steel"
+		],
+		"hp": 50,
+		"attack": 65,
+		"defense": 55,
+		"specialAttack": 40,
+		"specialDefense": 40,
+		"speed": 40
+	},
+	{
+		"id": 10321,
+		"speciesId": 77,
+		"slug": "ponyta-galar",
+		"name": "Galarian Ponyta",
+		"formName": "Galarian Form",
+		"types": [
+			"psychic"
+		],
+		"hp": 50,
+		"attack": 85,
+		"defense": 55,
+		"specialAttack": 65,
+		"specialDefense": 65,
+		"speed": 90
+	},
+	{
+		"id": 10322,
+		"speciesId": 78,
+		"slug": "rapidash-galar",
+		"name": "Galarian Rapidash",
+		"formName": "Galarian Form",
+		"types": [
+			"psychic",
+			"fairy"
+		],
+		"hp": 65,
+		"attack": 100,
+		"defense": 70,
+		"specialAttack": 80,
+		"specialDefense": 80,
+		"speed": 105
+	},
+	{
+		"id": 10323,
+		"speciesId": 79,
+		"slug": "slowpoke-galar",
+		"name": "Galarian Slowpoke",
+		"formName": "Galarian Form",
+		"types": [
+			"psychic"
+		],
+		"hp": 90,
+		"attack": 65,
+		"defense": 65,
+		"specialAttack": 40,
+		"specialDefense": 40,
+		"speed": 15
+	},
+	{
+		"id": 10324,
+		"speciesId": 80,
+		"slug": "slowbro-galar",
+		"name": "Galarian Slowbro",
+		"formName": "Galarian Form",
+		"types": [
+			"poison",
+			"psychic"
+		],
+		"hp": 95,
+		"attack": 100,
+		"defense": 95,
+		"specialAttack": 100,
+		"specialDefense": 70,
+		"speed": 30
+	},
+	{
+		"id": 10325,
+		"speciesId": 83,
+		"slug": "farfetchd-galar",
+		"name": "Galarian Farfetch’d",
+		"formName": "Galarian Form",
+		"types": [
+			"fighting"
+		],
+		"hp": 52,
+		"attack": 95,
+		"defense": 55,
+		"specialAttack": 58,
+		"specialDefense": 62,
+		"speed": 55
+	},
+	{
+		"id": 10326,
+		"speciesId": 110,
+		"slug": "weezing-galar",
+		"name": "Galarian Weezing",
+		"formName": "Galarian Form",
+		"types": [
+			"poison",
+			"fairy"
+		],
+		"hp": 65,
+		"attack": 90,
+		"defense": 120,
+		"specialAttack": 85,
+		"specialDefense": 70,
+		"speed": 60
+	},
+	{
+		"id": 10327,
+		"speciesId": 122,
+		"slug": "mr-mime-galar",
+		"name": "Galarian Mr. Mime",
+		"formName": "Galarian Form",
+		"types": [
+			"ice",
+			"psychic"
+		],
+		"hp": 50,
+		"attack": 65,
+		"defense": 65,
+		"specialAttack": 90,
+		"specialDefense": 90,
+		"speed": 100
+	},
+	{
+		"id": 10328,
+		"speciesId": 144,
+		"slug": "articuno-galar",
+		"name": "Galarian Articuno",
+		"formName": "Galarian Form",
+		"types": [
+			"psychic",
+			"flying"
+		],
+		"hp": 90,
+		"attack": 85,
+		"defense": 85,
+		"specialAttack": 125,
+		"specialDefense": 100,
+		"speed": 95
+	},
+	{
+		"id": 10329,
+		"speciesId": 145,
+		"slug": "zapdos-galar",
+		"name": "Galarian Zapdos",
+		"formName": "Galarian Form",
+		"types": [
+			"fighting",
+			"flying"
+		],
+		"hp": 90,
+		"attack": 125,
+		"defense": 90,
+		"specialAttack": 85,
+		"specialDefense": 90,
+		"speed": 100
+	},
+	{
+		"id": 10330,
+		"speciesId": 146,
+		"slug": "moltres-galar",
+		"name": "Galarian Moltres",
+		"formName": "Galarian Form",
+		"types": [
+			"dark",
+			"flying"
+		],
+		"hp": 90,
+		"attack": 85,
+		"defense": 90,
+		"specialAttack": 100,
+		"specialDefense": 125,
+		"speed": 90
+	},
+	{
+		"id": 10331,
+		"speciesId": 199,
+		"slug": "slowking-galar",
+		"name": "Galarian Slowking",
+		"formName": "Galarian Form",
+		"types": [
+			"poison",
+			"psychic"
+		],
+		"hp": 95,
+		"attack": 65,
+		"defense": 80,
+		"specialAttack": 110,
+		"specialDefense": 110,
+		"speed": 30
+	},
+	{
+		"id": 10332,
+		"speciesId": 222,
+		"slug": "corsola-galar",
+		"name": "Galarian Corsola",
+		"formName": "Galarian Form",
+		"types": [
+			"ghost"
+		],
+		"hp": 60,
+		"attack": 55,
+		"defense": 100,
+		"specialAttack": 65,
+		"specialDefense": 100,
+		"speed": 30
+	},
+	{
+		"id": 10333,
+		"speciesId": 263,
+		"slug": "zigzagoon-galar",
+		"name": "Galarian Zigzagoon",
+		"formName": "Galarian Form",
+		"types": [
+			"dark",
+			"normal"
+		],
+		"hp": 38,
+		"attack": 30,
+		"defense": 41,
+		"specialAttack": 30,
+		"specialDefense": 41,
+		"speed": 60
+	},
+	{
+		"id": 10334,
+		"speciesId": 264,
+		"slug": "linoone-galar",
+		"name": "Galarian Linoone",
+		"formName": "Galarian Form",
+		"types": [
+			"dark",
+			"normal"
+		],
+		"hp": 78,
+		"attack": 70,
+		"defense": 61,
+		"specialAttack": 50,
+		"specialDefense": 61,
+		"speed": 100
+	},
+	{
+		"id": 10335,
+		"speciesId": 554,
+		"slug": "darumaka-galar",
+		"name": "Galarian Darumaka",
+		"formName": "Galarian Form",
+		"types": [
+			"ice"
+		],
+		"hp": 70,
+		"attack": 90,
+		"defense": 45,
+		"specialAttack": 15,
+		"specialDefense": 45,
+		"speed": 50
+	},
+	{
+		"id": 10336,
+		"speciesId": 555,
+		"slug": "darmanitan-galar-standard",
+		"name": "Standard Galarian Darmanitan",
+		"formName": "Galarian Form",
+		"types": [
+			"ice"
+		],
+		"hp": 105,
+		"attack": 140,
+		"defense": 55,
+		"specialAttack": 30,
+		"specialDefense": 55,
+		"speed": 95
+	},
+	{
+		"id": 10338,
+		"speciesId": 562,
+		"slug": "yamask-galar",
+		"name": "Galarian Yamask",
+		"formName": "Galarian Form",
+		"types": [
+			"ground",
+			"ghost"
+		],
+		"hp": 38,
+		"attack": 55,
+		"defense": 85,
+		"specialAttack": 30,
+		"specialDefense": 65,
+		"speed": 30
+	},
+	{
+		"id": 10339,
+		"speciesId": 618,
+		"slug": "stunfisk-galar",
+		"name": "Galarian Stunfisk",
+		"formName": "Galarian Form",
+		"types": [
+			"ground",
+			"steel"
+		],
+		"hp": 109,
+		"attack": 81,
+		"defense": 99,
+		"specialAttack": 66,
+		"specialDefense": 84,
+		"speed": 32
+	},
+	{
+		"id": 10355,
+		"speciesId": 876,
+		"slug": "indeedee-female",
+		"name": "Female Indeedee",
+		"formName": "Female",
+		"types": [
+			"psychic",
+			"normal"
+		],
+		"hp": 70,
+		"attack": 55,
+		"defense": 65,
+		"specialAttack": 95,
+		"specialDefense": 105,
+		"speed": 85
+	},
+	{
+		"id": 10360,
+		"speciesId": 892,
+		"slug": "urshifu-rapid-strike",
+		"name": "Rapid Strike Urshifu",
+		"formName": "Rapid Strike Style",
+		"types": [
+			"fighting",
+			"water"
+		],
+		"hp": 100,
+		"attack": 130,
+		"defense": 100,
+		"specialAttack": 63,
+		"specialDefense": 60,
+		"speed": 97
+	},
+	{
+		"id": 10362,
+		"speciesId": 898,
+		"slug": "calyrex-ice",
+		"name": "Ice Calyrex",
+		"formName": "Ice Rider",
+		"types": [
+			"psychic",
+			"ice"
+		],
+		"hp": 100,
+		"attack": 165,
+		"defense": 150,
+		"specialAttack": 85,
+		"specialDefense": 130,
+		"speed": 50
+	},
+	{
+		"id": 10363,
+		"speciesId": 898,
+		"slug": "calyrex-shadow",
+		"name": "Shadow Calyrex",
+		"formName": "Shadow Rider",
+		"types": [
+			"psychic",
+			"ghost"
+		],
+		"hp": 100,
+		"attack": 85,
+		"defense": 80,
+		"specialAttack": 165,
+		"specialDefense": 100,
+		"speed": 150
+	},
+	{
+		"id": 10398,
+		"speciesId": 58,
+		"slug": "growlithe-hisui",
+		"name": "Hisuian Growlithe",
+		"formName": "Hisuian Form",
+		"types": [
+			"fire",
+			"rock"
+		],
+		"hp": 60,
+		"attack": 75,
+		"defense": 45,
+		"specialAttack": 65,
+		"specialDefense": 50,
+		"speed": 55
+	},
+	{
+		"id": 10399,
+		"speciesId": 59,
+		"slug": "arcanine-hisui",
+		"name": "Hisuian Arcanine",
+		"formName": "Hisuian Form",
+		"types": [
+			"fire",
+			"rock"
+		],
+		"hp": 95,
+		"attack": 115,
+		"defense": 80,
+		"specialAttack": 95,
+		"specialDefense": 80,
+		"speed": 90
+	},
+	{
+		"id": 10400,
+		"speciesId": 100,
+		"slug": "voltorb-hisui",
+		"name": "Hisuian Voltorb",
+		"formName": "Hisuian Form",
+		"types": [
+			"electric",
+			"grass"
+		],
+		"hp": 40,
+		"attack": 30,
+		"defense": 50,
+		"specialAttack": 55,
+		"specialDefense": 55,
+		"speed": 100
+	},
+	{
+		"id": 10401,
+		"speciesId": 101,
+		"slug": "electrode-hisui",
+		"name": "Hisuian Electrode",
+		"formName": "Hisuian Form",
+		"types": [
+			"electric",
+			"grass"
+		],
+		"hp": 60,
+		"attack": 50,
+		"defense": 70,
+		"specialAttack": 80,
+		"specialDefense": 80,
+		"speed": 150
+	},
+	{
+		"id": 10402,
+		"speciesId": 157,
+		"slug": "typhlosion-hisui",
+		"name": "Hisuian Typhlosion",
+		"formName": "Hisuian Form",
+		"types": [
+			"fire",
+			"ghost"
+		],
+		"hp": 73,
+		"attack": 84,
+		"defense": 78,
+		"specialAttack": 119,
+		"specialDefense": 85,
+		"speed": 95
+	},
+	{
+		"id": 10403,
+		"speciesId": 211,
+		"slug": "qwilfish-hisui",
+		"name": "Hisuian Qwilfish",
+		"formName": "Hisuian Form",
+		"types": [
+			"dark",
+			"poison"
+		],
+		"hp": 65,
+		"attack": 95,
+		"defense": 85,
+		"specialAttack": 55,
+		"specialDefense": 55,
+		"speed": 85
+	},
+	{
+		"id": 10404,
+		"speciesId": 215,
+		"slug": "sneasel-hisui",
+		"name": "Hisuian Sneasel",
+		"formName": "Hisuian Form",
+		"types": [
+			"fighting",
+			"poison"
+		],
+		"hp": 55,
+		"attack": 95,
+		"defense": 55,
+		"specialAttack": 35,
+		"specialDefense": 75,
+		"speed": 115
+	},
+	{
+		"id": 10405,
+		"speciesId": 503,
+		"slug": "samurott-hisui",
+		"name": "Hisuian Samurott",
+		"formName": "Hisuian Form",
+		"types": [
+			"water",
+			"dark"
+		],
+		"hp": 90,
+		"attack": 108,
+		"defense": 80,
+		"specialAttack": 100,
+		"specialDefense": 65,
+		"speed": 85
+	},
+	{
+		"id": 10406,
+		"speciesId": 549,
+		"slug": "lilligant-hisui",
+		"name": "Hisuian Lilligant",
+		"formName": "Hisuian Form",
+		"types": [
+			"grass",
+			"fighting"
+		],
+		"hp": 70,
+		"attack": 105,
+		"defense": 75,
+		"specialAttack": 50,
+		"specialDefense": 75,
+		"speed": 105
+	},
+	{
+		"id": 10407,
+		"speciesId": 570,
+		"slug": "zorua-hisui",
+		"name": "Hisuian Zorua",
+		"formName": "Hisuian Form",
+		"types": [
+			"normal",
+			"ghost"
+		],
+		"hp": 35,
+		"attack": 60,
+		"defense": 40,
+		"specialAttack": 85,
+		"specialDefense": 40,
+		"speed": 70
+	},
+	{
+		"id": 10408,
+		"speciesId": 571,
+		"slug": "zoroark-hisui",
+		"name": "Hisuian Zoroark",
+		"formName": "Hisuian Form",
+		"types": [
+			"normal",
+			"ghost"
+		],
+		"hp": 55,
+		"attack": 100,
+		"defense": 60,
+		"specialAttack": 125,
+		"specialDefense": 60,
+		"speed": 110
+	},
+	{
+		"id": 10409,
+		"speciesId": 628,
+		"slug": "braviary-hisui",
+		"name": "Hisuian Braviary",
+		"formName": "Hisuian Form",
+		"types": [
+			"psychic",
+			"flying"
+		],
+		"hp": 110,
+		"attack": 83,
+		"defense": 70,
+		"specialAttack": 112,
+		"specialDefense": 70,
+		"speed": 65
+	},
+	{
+		"id": 10410,
+		"speciesId": 705,
+		"slug": "sliggoo-hisui",
+		"name": "Hisuian Sliggoo",
+		"formName": "Hisuian Form",
+		"types": [
+			"steel",
+			"dragon"
+		],
+		"hp": 58,
+		"attack": 75,
+		"defense": 83,
+		"specialAttack": 83,
+		"specialDefense": 113,
+		"speed": 40
+	},
+	{
+		"id": 10411,
+		"speciesId": 706,
+		"slug": "goodra-hisui",
+		"name": "Hisuian Goodra",
+		"formName": "Hisuian Form",
+		"types": [
+			"steel",
+			"dragon"
+		],
+		"hp": 80,
+		"attack": 100,
+		"defense": 100,
+		"specialAttack": 110,
+		"specialDefense": 150,
+		"speed": 60
+	},
+	{
+		"id": 10412,
+		"speciesId": 713,
+		"slug": "avalugg-hisui",
+		"name": "Hisuian Avalugg",
+		"formName": "Hisuian Form",
+		"types": [
+			"ice",
+			"rock"
+		],
+		"hp": 95,
+		"attack": 127,
+		"defense": 184,
+		"specialAttack": 34,
+		"specialDefense": 36,
+		"speed": 38
+	},
+	{
+		"id": 10413,
+		"speciesId": 724,
+		"slug": "decidueye-hisui",
+		"name": "Hisuian Decidueye",
+		"formName": "Hisuian Form",
+		"types": [
+			"grass",
+			"fighting"
+		],
+		"hp": 88,
+		"attack": 112,
+		"defense": 80,
+		"specialAttack": 95,
+		"specialDefense": 95,
+		"speed": 60
+	},
+	{
+		"id": 10414,
+		"speciesId": 483,
+		"slug": "dialga-origin",
+		"name": "Origin Dialga",
+		"formName": "Origin Forme",
+		"types": [
+			"steel",
+			"dragon"
+		],
+		"hp": 100,
+		"attack": 100,
+		"defense": 120,
+		"specialAttack": 150,
+		"specialDefense": 120,
+		"speed": 90
+	},
+	{
+		"id": 10415,
+		"speciesId": 484,
+		"slug": "palkia-origin",
+		"name": "Origin Palkia",
+		"formName": "Origin Forme",
+		"types": [
+			"water",
+			"dragon"
+		],
+		"hp": 90,
+		"attack": 100,
+		"defense": 100,
+		"specialAttack": 150,
+		"specialDefense": 120,
+		"speed": 120
+	},
+	{
+		"id": 10417,
+		"speciesId": 902,
+		"slug": "basculegion-female",
+		"name": "Female Basculegion",
+		"formName": "Female",
+		"types": [
+			"water",
+			"ghost"
+		],
+		"hp": 120,
+		"attack": 92,
+		"defense": 65,
+		"specialAttack": 100,
+		"specialDefense": 75,
+		"speed": 78
+	},
+	{
+		"id": 10418,
+		"speciesId": 905,
+		"slug": "enamorus-therian",
+		"name": "Therian Enamorus",
+		"formName": "Therian Forme",
+		"types": [
+			"fairy",
+			"flying"
+		],
+		"hp": 74,
+		"attack": 115,
+		"defense": 110,
+		"specialAttack": 135,
+		"specialDefense": 100,
+		"speed": 46
+	},
+	{
+		"id": 10419,
+		"speciesId": 128,
+		"slug": "tauros-paldea-combat-breed",
+		"name": "Paldean Tauros (Combat Breed)",
+		"formName": "Paldean Form (Combat Breed)",
+		"types": [
+			"fighting"
+		],
+		"hp": 75,
+		"attack": 110,
+		"defense": 105,
+		"specialAttack": 30,
+		"specialDefense": 70,
+		"speed": 100
+	},
+	{
+		"id": 10420,
+		"speciesId": 128,
+		"slug": "tauros-paldea-blaze-breed",
+		"name": "Paldean Tauros (Blaze Breed)",
+		"formName": "Paldean Form (Blaze Breed)",
+		"types": [
+			"fighting",
+			"fire"
+		],
+		"hp": 75,
+		"attack": 110,
+		"defense": 105,
+		"specialAttack": 30,
+		"specialDefense": 70,
+		"speed": 100
+	},
+	{
+		"id": 10421,
+		"speciesId": 128,
+		"slug": "tauros-paldea-aqua-breed",
+		"name": "Paldean Tauros (Aqua Breed)",
+		"formName": "Paldean Form (Aqua Breed)",
+		"types": [
+			"fighting",
+			"water"
+		],
+		"hp": 75,
+		"attack": 110,
+		"defense": 105,
+		"specialAttack": 30,
+		"specialDefense": 70,
+		"speed": 100
+	},
+	{
+		"id": 10422,
+		"speciesId": 194,
+		"slug": "wooper-paldea",
+		"name": "Paldean Wooper",
+		"formName": "Paldean Form",
+		"types": [
+			"poison",
+			"ground"
+		],
+		"hp": 55,
+		"attack": 45,
+		"defense": 45,
+		"specialAttack": 25,
+		"specialDefense": 25,
+		"speed": 15
+	},
+	{
+		"id": 10423,
+		"speciesId": 916,
+		"slug": "oinkologne-female",
+		"name": "Female Oinkologne",
+		"formName": "Female",
+		"types": [
+			"normal"
+		],
+		"hp": 115,
+		"attack": 90,
+		"defense": 70,
+		"specialAttack": 59,
+		"specialDefense": 90,
+		"speed": 65
+	},
+	{
+		"id": 10432,
+		"speciesId": 999,
+		"slug": "gimmighoul-roaming",
+		"name": "Roaming Form Gimmighoul",
+		"formName": "Roaming Form",
+		"types": [
+			"ghost"
+		],
+		"hp": 45,
+		"attack": 30,
+		"defense": 25,
+		"specialAttack": 75,
+		"specialDefense": 45,
+		"speed": 80
+	},
+	{
+		"id": 10441,
+		"speciesId": 901,
+		"slug": "ursaluna-bloodmoon",
+		"name": "Bloodmoon Ursaluna",
+		"formName": "Bloodmoon",
+		"types": [
+			"ground",
+			"normal"
+		],
+		"hp": 113,
+		"attack": 70,
+		"defense": 120,
+		"specialAttack": 135,
+		"specialDefense": 65,
+		"speed": 52
+	},
+	{
+		"id": 10442,
+		"speciesId": 1017,
+		"slug": "ogerpon-wellspring-mask",
+		"name": "Wellspring Mask Ogerpon",
+		"formName": "Wellspring Mask",
+		"types": [
+			"grass",
+			"water"
+		],
+		"hp": 80,
+		"attack": 120,
+		"defense": 84,
+		"specialAttack": 60,
+		"specialDefense": 96,
+		"speed": 110
+	},
+	{
+		"id": 10443,
+		"speciesId": 1017,
+		"slug": "ogerpon-hearthflame-mask",
+		"name": "Hearthflame Mask Ogerpon",
+		"formName": "Hearthflame Mask",
+		"types": [
+			"grass",
+			"fire"
+		],
+		"hp": 80,
+		"attack": 120,
+		"defense": 84,
+		"specialAttack": 60,
+		"specialDefense": 96,
+		"speed": 110
+	},
+	{
+		"id": 10444,
+		"speciesId": 1017,
+		"slug": "ogerpon-cornerstone-mask",
+		"name": "Cornerstone Mask Ogerpon",
+		"formName": "Cornerstone Mask",
+		"types": [
+			"grass",
+			"rock"
+		],
+		"hp": 80,
+		"attack": 120,
+		"defense": 84,
+		"specialAttack": 60,
+		"specialDefense": 96,
+		"speed": 110
+	}
+]

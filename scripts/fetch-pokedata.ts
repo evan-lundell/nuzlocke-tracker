@@ -1,5 +1,6 @@
 /**
- * Pulls games, species (with base stats and evolution methods), sprites and
+ * Pulls games, species (with base stats and evolution methods), their
+ * alternate forms, sprites and
  * per-game locations from PokeAPI and writes
  * them to data/pokedata/*.json and public/sprites/. Run by hand when the data
  * needs refreshing; the output is committed so the app works offline.
@@ -17,6 +18,12 @@ import type { EvolutionMethod } from "../src/db/schema";
 const API = "https://pokeapi.co/api/v2";
 const SPRITE_URL = (id: number) =>
 	`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
+
+// Forms that only exist during battle (or as event gimmicks), which a run never
+// keeps between fights. PokeAPI flags most as battle-only; these catch the rest
+// (Minior's cores show once its shell breaks mid-battle).
+const SKIPPED_FORM =
+	/-(mega|primal|gmax|totem|eternamax|starter)(-|$)|^minior-(?!.*meteor)/;
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const CACHE_DIR = path.join(ROOT, ".cache/pokeapi");
@@ -185,6 +192,112 @@ const STAT_KEYS: Record<string, string> = {
 
 type GroupInfo = { order: number; generation: number; name: string };
 
+type Stats = Record<
+	"hp" | "attack" | "defense" | "specialAttack" | "specialDefense" | "speed",
+	number
+>;
+
+type PokemonJson = {
+	id: number;
+	name: string;
+	types: { slot: number; type: NamedRef }[];
+	stats: { base_stat: number; stat: NamedRef }[];
+	forms: NamedRef[];
+};
+
+type PokemonFormJson = {
+	id: number;
+	name: string;
+	form_name: string;
+	is_default: boolean;
+	is_battle_only: boolean;
+	is_mega: boolean;
+	types: { slot: number; type: NamedRef }[];
+	names: LocalizedName[];
+	form_names: LocalizedName[];
+	sprites: { front_default: string | null };
+};
+
+export type FormJson = {
+	id: number; // PokeAPI pokemon-form id; above every species id
+	speciesId: number;
+	slug: string;
+	// "Heat Rotom", "Alolan Rattata"
+	name: string;
+	// "Heat", "Alolan Form"
+	formName: string;
+	types: string[];
+	sprite: string | null;
+} & Stats;
+
+const toStats = (pokemon: PokemonJson) =>
+	Object.fromEntries(
+		pokemon.stats.flatMap((st) =>
+			st.stat.name in STAT_KEYS
+				? [[STAT_KEYS[st.stat.name], st.base_stat]]
+				: [],
+		),
+	) as Stats;
+
+const toTypes = (types: { slot: number; type: NamedRef }[]) =>
+	[...types].sort((a, b) => a.slot - b.slot).map((t) => t.type.name);
+
+/**
+ * A species' alternate forms that differ in types or base stats: regional
+ * forms, Rotom's appliances, Arceus' plates and so on. Battle-only and purely
+ * cosmetic forms (Unown letters, Pikachu's caps) are left out.
+ */
+async function fetchForms(
+	speciesId: number,
+	speciesName: string,
+	varieties: { is_default: boolean; pokemon: NamedRef }[],
+): Promise<FormJson[]> {
+	const seen = new Set<string>();
+	const forms: FormJson[] = [];
+	// default variety first, so its default form claims its types and stats
+	const ordered = [...varieties].sort(
+		(a, b) => Number(b.is_default) - Number(a.is_default),
+	);
+	for (const v of ordered) {
+		const pokemon = await getJson<PokemonJson>(v.pokemon.url);
+		const stats = toStats(pokemon);
+		for (const ref of pokemon.forms) {
+			const form = await getJson<PokemonFormJson>(ref.url);
+			const types = toTypes(form.types.length ? form.types : pokemon.types);
+			const key = JSON.stringify([types, stats]);
+			if (seen.has(key)) continue;
+			seen.add(key);
+			if (v.is_default && form.is_default) continue;
+			if (
+				form.is_battle_only ||
+				form.is_mega ||
+				SKIPPED_FORM.test(form.name) ||
+				// ??? Arceus, a leftover from the old Curse type
+				types.includes("unknown")
+			)
+				continue;
+			const formName = englishName(
+				form.form_names,
+				form.form_name
+					.split("-")
+					.map((w) => (w ? w[0].toUpperCase() + w.slice(1) : w))
+					.join(" "),
+			);
+			forms.push({
+				id: form.id,
+				speciesId,
+				slug: form.name,
+				name: englishName(form.names, `${speciesName} (${formName})`),
+				formName,
+				types,
+				sprite: form.sprites.front_default,
+				...stats,
+			});
+		}
+	}
+	return forms;
+}
+
 async function toMethod(
 	d: EvolutionDetail,
 	groups: Map<string, GroupInfo>,
@@ -286,33 +399,18 @@ async function fetchSpecies() {
 			}>(s.url);
 			const variety =
 				data.varieties.find((v) => v.is_default) ?? data.varieties[0];
-			const pokemon = await getJson<{
-				stats: { base_stat: number; stat: NamedRef }[];
-			}>(variety.pokemon.url);
-			const stats = Object.fromEntries(
-				pokemon.stats.flatMap((st) =>
-					st.stat.name in STAT_KEYS
-						? [[STAT_KEYS[st.stat.name], st.base_stat]]
-						: [],
-				),
-			) as Record<
-				| "hp"
-				| "attack"
-				| "defense"
-				| "specialAttack"
-				| "specialDefense"
-				| "speed",
-				number
-			>;
+			const pokemon = await getJson<PokemonJson>(variety.pokemon.url);
+			const name = englishName(data.names, data.name);
 			return {
 				id: data.id,
 				slug: data.name,
-				name: englishName(data.names, data.name),
+				name,
 				evolvesFromId: data.evolves_from_species
 					? idFromUrl(data.evolves_from_species.url)
 					: null,
 				chainUrl: data.evolution_chain?.url ?? null,
-				...stats,
+				forms: await fetchForms(data.id, name, data.varieties),
+				...toStats(pokemon),
 			};
 		},
 		"species",
@@ -360,8 +458,9 @@ async function fetchSpecies() {
 		}
 	}
 
-	return species
-		.map(({ chainUrl: _, ...s }) => ({
+	const forms = species.flatMap((s) => s.forms);
+	const rows = species
+		.map(({ chainUrl: _, forms: __, ...s }) => ({
 			...s,
 			types: (typesById.get(s.id) ?? [])
 				.sort((a, b) => a.slot - b.slot)
@@ -369,6 +468,7 @@ async function fetchSpecies() {
 			evolutionMethods: s.evolvesFromId ? (methodsById.get(s.id) ?? []) : [],
 		}))
 		.sort((a, b) => a.id - b.id);
+	return { species: rows, forms: forms.sort((a, b) => a.id - b.id) };
 }
 
 async function fetchLocations(gameSlugs: Set<string>) {
@@ -424,14 +524,14 @@ async function fetchLocations(gameSlugs: Set<string>) {
 	return locations.sort((a, b) => a.slug.localeCompare(b.slug));
 }
 
-async function downloadSprites(ids: number[]) {
+async function downloadSprites(sprites: { id: number; url: string }[]) {
 	let missing = 0;
 	await mapLimit(
-		ids,
-		async (id) => {
+		sprites,
+		async ({ id, url }) => {
 			const file = path.join(SPRITE_DIR, `${id}.png`);
 			if (existsSync(file)) return;
-			const res = await fetch(SPRITE_URL(id));
+			const res = await fetch(url);
 			if (!res.ok) {
 				missing++;
 				return;
@@ -460,18 +560,26 @@ async function main() {
 	await writeOut("games", games);
 
 	console.log("Fetching species…");
-	const species = await fetchSpecies();
+	const { species, forms } = await fetchSpecies();
 	await writeOut("species", species);
+	await writeOut(
+		"forms",
+		forms.map(({ sprite: _, ...f }) => f),
+	);
 
 	console.log("Fetching locations…");
 	const locations = await fetchLocations(new Set(games.map((g) => g.slug)));
 	await writeOut("locations", locations);
 
 	console.log("Downloading sprites…");
-	await downloadSprites(species.map((s) => s.id));
+	// Form sprites share the folder: form ids start above every species id
+	await downloadSprites([
+		...species.map((s) => ({ id: s.id, url: SPRITE_URL(s.id) })),
+		...forms.flatMap((f) => (f.sprite ? [{ id: f.id, url: f.sprite }] : [])),
+	]);
 
 	console.log(
-		`Done: ${games.length} games, ${species.length} species, ${locations.length} locations`,
+		`Done: ${games.length} games, ${species.length} species, ${forms.length} forms, ${locations.length} locations`,
 	);
 }
 

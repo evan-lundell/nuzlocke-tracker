@@ -1,5 +1,5 @@
 import { ChevronsUpDownIcon } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Badge } from "#/components/ui/badge";
 import { Button } from "#/components/ui/button";
 import {
@@ -18,7 +18,12 @@ import {
 import { cn } from "#/lib/utils";
 import { Sprite } from "./sprite";
 
-export type SpeciesOption = { id: number; name: string };
+export type SpeciesOption = {
+	id: number;
+	name: string;
+	// alternate forms, each listed as its own entry ("Alolan Rattata")
+	forms?: { id: number; name: string }[];
+};
 
 function DupeBadge({ reason }: { reason: string }) {
 	return (
@@ -35,19 +40,34 @@ function DupeBadge({ reason }: { reason: string }) {
 export function SpeciesPicker({
 	species,
 	value,
+	formId = null,
 	onChange,
 	disabled,
 	dupeOf,
 }: {
 	species: SpeciesOption[];
 	value: number | null;
-	onChange: (id: number | null) => void;
+	formId?: number | null;
+	/** formId is null for the species' default form */
+	onChange: (id: number | null, formId: number | null) => void;
 	disabled?: boolean;
 	/** Why a species is a dupe (e.g. "Pidgey on Route 1"), or undefined */
 	dupeOf?: (id: number) => string | undefined;
 }) {
 	const [open, setOpen] = useState(false);
-	const selected = species.find((s) => s.id === value);
+	const options = useMemo(
+		() =>
+			species.flatMap((s) => [
+				{ id: s.id, formId: null as number | null, name: s.name },
+				...(s.forms ?? []).map((f) => ({
+					id: s.id,
+					formId: f.id as number | null,
+					name: f.name,
+				})),
+			]),
+		[species],
+	);
+	const selected = options.find((s) => s.id === value && s.formId === formId);
 	const selectedDupe = selected && dupeOf?.(selected.id);
 
 	return (
@@ -65,6 +85,7 @@ export function SpeciesPicker({
 							<>
 								<Sprite
 									speciesId={selected.id}
+									formId={selected.formId}
 									name={selected.name}
 									className="-my-2 -ml-2 size-8"
 								/>
@@ -88,26 +109,27 @@ export function SpeciesPicker({
 								<CommandItem
 									value="__clear"
 									onSelect={() => {
-										onChange(null);
+										onChange(null, null);
 										setOpen(false);
 									}}
 								>
 									<span className="text-muted-foreground">Clear</span>
 								</CommandItem>
 							)}
-							{species.map((s) => {
+							{options.map((s) => {
 								const dupe = dupeOf?.(s.id);
 								return (
 									<CommandItem
-										key={s.id}
-										value={`${s.name} ${s.id}`}
+										key={`${s.id}:${s.formId}`}
+										value={`${s.name} ${s.id} ${s.formId ?? ""}`}
 										onSelect={() => {
-											onChange(s.id);
+											onChange(s.id, s.formId);
 											setOpen(false);
 										}}
 									>
 										<Sprite
 											speciesId={s.id}
+											formId={s.formId}
 											name={s.name}
 											className={cn("-my-1 size-8", dupe && "opacity-50")}
 										/>

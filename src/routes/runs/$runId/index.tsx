@@ -10,7 +10,7 @@ import {
 import { useMemo, useRef, useState } from "react";
 import { NicknameSuggester } from "#/components/nickname-suggester";
 import { RuleTypePicker } from "#/components/rule-type-picker";
-import { type SpeciesOption, SpeciesPicker } from "#/components/species-picker";
+import { SpeciesPicker } from "#/components/species-picker";
 import { Button } from "#/components/ui/button";
 import {
 	Dialog,
@@ -212,7 +212,7 @@ function EncounterRow({
 }: {
 	runId: number;
 	row: LocationRow;
-	species: (SpeciesOption & { types: string[] })[];
+	species: Awaited<ReturnType<typeof getSpeciesFn>>;
 	locations: LocationRow[];
 	lineRoots: Map<number, number>;
 	nicknameSuggestions: boolean;
@@ -225,6 +225,7 @@ function EncounterRow({
 	);
 	const dupeOf = (id: number) => dupeLines.get(lineRoots.get(id) ?? id);
 	const [speciesId, setSpeciesId] = useState(row.speciesId);
+	const [formId, setFormId] = useState(row.formId);
 	const [nickname, setNickname] = useState(row.nickname ?? "");
 	const [outcome, setOutcome] = useState<EncounterOutcome | null>(row.outcome);
 	const [ruleType, setRuleType] = useState(row.ruleType);
@@ -236,12 +237,15 @@ function EncounterRow({
 	const [synced, setSynced] = useState(row);
 	if (synced !== row) {
 		if (row.speciesId !== synced.speciesId) setSpeciesId(row.speciesId);
+		if (row.formId !== synced.formId) setFormId(row.formId);
 		if (row.nickname !== synced.nickname) setNickname(row.nickname ?? "");
 		if (row.outcome !== synced.outcome) setOutcome(row.outcome);
 		if (row.ruleType !== synced.ruleType) setRuleType(row.ruleType);
 		setSynced(row);
 	}
-	const types = species.find((s) => s.id === speciesId)?.types ?? [];
+	const picked = species.find((s) => s.id === speciesId);
+	const types =
+		(formId ? picked?.forms.find((f) => f.id === formId) : picked)?.types ?? [];
 
 	const [save, saving] = useAction(useServerFn(saveEncounterFn));
 	const [clear, clearing] = useAction(useServerFn(clearEncounterFn));
@@ -251,18 +255,20 @@ function EncounterRow({
 	const persist = (
 		changes: Partial<{
 			speciesId: number | null;
+			formId: number | null;
 			nickname: string;
 			outcome: EncounterOutcome | null;
 			ruleType: string | null;
 		}>,
 	) => {
-		const next = { speciesId, nickname, outcome, ruleType, ...changes };
+		const next = { speciesId, formId, nickname, outcome, ruleType, ...changes };
 		if (!next.outcome) return;
 		save({
 			data: {
 				runId,
 				locationId: row.locationId,
 				speciesId: next.speciesId,
+				formId: next.formId,
 				nickname: next.nickname,
 				outcome: next.outcome,
 				ruleType: next.ruleType,
@@ -294,13 +300,20 @@ function EncounterRow({
 			<SpeciesPicker
 				species={species}
 				value={speciesId}
+				formId={formId}
 				dupeOf={dupeOf}
-				onChange={(id) => {
+				onChange={(id, form) => {
 					const nextOutcome = outcome ?? (id ? "caught" : null);
 					setSpeciesId(id);
+					setFormId(form);
 					setOutcome(nextOutcome);
 					setRuleType(null);
-					persist({ speciesId: id, outcome: nextOutcome, ruleType: null });
+					persist({
+						speciesId: id,
+						formId: form,
+						outcome: nextOutcome,
+						ruleType: null,
+					});
 				}}
 			/>
 
@@ -319,12 +332,16 @@ function EncounterRow({
 				/>
 				{nicknameSuggestions && outcome === "caught" && (
 					<NicknameSuggester
-						// fresh ideas when the species changes
-						key={row.speciesId}
+						// fresh ideas when the species or form changes
+						key={`${row.speciesId}:${row.formId}`}
 						runId={runId}
 						locationId={row.locationId}
 						// the server reads the saved species, so wait for it to land
-						disabled={!row.speciesId || speciesId !== row.speciesId}
+						disabled={
+							!row.speciesId ||
+							speciesId !== row.speciesId ||
+							formId !== row.formId
+						}
 						nicknameInput={nicknameInput}
 						onPick={(name) => {
 							setNickname(name);

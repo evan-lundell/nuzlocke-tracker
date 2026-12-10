@@ -1489,6 +1489,14 @@
 				"versionGroupOrder": 3,
 				"generation": 1,
 				"trigger": "trade"
+			},
+			{
+				"versionGroup": "legends-arceus",
+				"versionGroupName": "Legends: Arceus",
+				"versionGroupOrder": 26,
+				"generation": 8,
+				"trigger": "use-item",
+				"item": "linking-cord"
 			}
 		]
 	},
@@ -1554,6 +1562,14 @@
 				"versionGroupOrder": 3,
 				"generation": 1,
 				"trigger": "trade"
+			},
+			{
+				"versionGroup": "legends-arceus",
+				"versionGroupName": "Legends: Arceus",
+				"versionGroupOrder": 26,
+				"generation": 8,
+				"trigger": "use-item",
+				"item": "linking-cord"
 			}
 		]
 	},
@@ -1749,6 +1765,14 @@
 				"versionGroupOrder": 19,
 				"generation": 7,
 				"trigger": "trade"
+			},
+			{
+				"versionGroup": "legends-arceus",
+				"versionGroupName": "Legends: Arceus",
+				"versionGroupOrder": 26,
+				"generation": 8,
+				"trigger": "use-item",
+				"item": "linking-cord"
 			}
 		]
 	},
@@ -2153,6 +2177,14 @@
 				"versionGroupOrder": 3,
 				"generation": 1,
 				"trigger": "trade"
+			},
+			{
+				"versionGroup": "legends-arceus",
+				"versionGroupName": "Legends: Arceus",
+				"versionGroupOrder": 26,
+				"generation": 8,
+				"trigger": "use-item",
+				"item": "linking-cord"
 			}
 		]
 	},
@@ -2590,6 +2622,15 @@
 				"generation": 4,
 				"trigger": "level-up",
 				"heldItem": "oval-stone",
+				"timeOfDay": "day"
+			},
+			{
+				"versionGroup": "legends-arceus",
+				"versionGroupName": "Legends: Arceus",
+				"versionGroupOrder": 26,
+				"generation": 8,
+				"trigger": "use-item",
+				"item": "oval-stone",
 				"timeOfDay": "day"
 			}
 		]
@@ -4613,6 +4654,14 @@
 				"generation": 2,
 				"trigger": "trade",
 				"heldItem": "metal-coat"
+			},
+			{
+				"versionGroup": "legends-arceus",
+				"versionGroupName": "Legends: Arceus",
+				"versionGroupOrder": 26,
+				"generation": 8,
+				"trigger": "use-item",
+				"item": "metal-coat"
 			}
 		]
 	},
@@ -4697,6 +4746,14 @@
 				"generation": 2,
 				"trigger": "trade",
 				"heldItem": "metal-coat"
+			},
+			{
+				"versionGroup": "legends-arceus",
+				"versionGroupName": "Legends: Arceus",
+				"versionGroupOrder": 26,
+				"generation": 8,
+				"trigger": "use-item",
+				"item": "metal-coat"
 			}
 		]
 	},
@@ -5127,6 +5184,14 @@
 				"generation": 2,
 				"trigger": "trade",
 				"heldItem": "up-grade"
+			},
+			{
+				"versionGroup": "legends-arceus",
+				"versionGroupName": "Legends: Arceus",
+				"versionGroupOrder": 26,
+				"generation": 8,
+				"trigger": "use-item",
+				"item": "up-grade"
 			}
 		]
 	},
@@ -7586,6 +7651,22 @@
 				"generation": 6,
 				"trigger": "level-up",
 				"minBeauty": 170
+			},
+			{
+				"versionGroup": "brilliant-diamond-shining-pearl",
+				"versionGroupName": "Brilliant Diamond/Shining Pearl",
+				"versionGroupOrder": 25,
+				"generation": 8,
+				"trigger": "level-up",
+				"minBeauty": 170
+			},
+			{
+				"versionGroup": "brilliant-diamond-shining-pearl",
+				"versionGroupName": "Brilliant Diamond/Shining Pearl",
+				"versionGroupOrder": 25,
+				"generation": 8,
+				"trigger": "trade",
+				"heldItem": "meteorite"
 			}
 		]
 	},
@@ -9870,6 +9951,15 @@
 				"trigger": "level-up",
 				"heldItem": "razor-claw",
 				"timeOfDay": "night"
+			},
+			{
+				"versionGroup": "legends-arceus",
+				"versionGroupName": "Legends: Arceus",
+				"versionGroupOrder": 26,
+				"generation": 8,
+				"trigger": "use-item",
+				"item": "razor-claw",
+				"timeOfDay": "night"
 			}
 		]
 	},
@@ -9950,6 +10040,23 @@
 				"trigger": "level-up",
 				"location": "new-mauville",
 				"locationRegion": "hoenn"
+			},
+			{
+				"versionGroup": "brilliant-diamond-shining-pearl",
+				"versionGroupName": "Brilliant Diamond/Shining Pearl",
+				"versionGroupOrder": 25,
+				"generation": 8,
+				"trigger": "use-item",
+				"item": "thunder-stone"
+			},
+			{
+				"versionGroup": "brilliant-diamond-shining-pearl",
+				"versionGroupName": "Brilliant Diamond/Shining Pearl",
+				"versionGroupOrder": 25,
+				"generation": 8,
+				"trigger": "level-up",
+				"location": "mt-coronet",
+				"locationRegion": "sinnoh"
 			}
 		]
 	},
@@ -10001,6 +10108,14 @@
 				"generation": 4,
 				"trigger": "trade",
 				"heldItem": "protector"
+			},
+			{
+				"versionGroup": "legends-arceus",
+				"versionGroupName": "Legends: Arceus",
+				"versionGroupOrder": 26,
+				"generation": 8,
+				"trigger": "use-item",
+				"item": "protector"
 			}
 		]
 	},
@@ -10051,6 +10166,14 @@
 				"generation": 4,
 				"trigger": "trade",
 				"heldItem": "electirizer"
+			},
+			{
+				"versionGroup": "legends-arceus",
+				"versionGroupName": "Legends: Arceus",
+				"versionGroupOrder": 26,
+				"generation": 8,
+				"trigger": "use-item",
+				"item": "electirizer"
 			}
 		]
 	},
@@ -10076,6 +10199,14 @@
 				"generation": 4,
 				"trigger": "trade",
 				"heldItem": "magmarizer"
+			},
+			{
+				"versionGroup": "legends-arceus",
+				"versionGroupName": "Legends: Arceus",
+				"versionGroupOrder": 26,
+				"generation": 8,
+				"trigger": "use-item",
+				"item": "magmarizer"
 			}
 		]
 	},
@@ -10198,6 +10329,23 @@
 				"trigger": "level-up",
 				"location": "lush-jungle",
 				"locationRegion": "alola"
+			},
+			{
+				"versionGroup": "brilliant-diamond-shining-pearl",
+				"versionGroupName": "Brilliant Diamond/Shining Pearl",
+				"versionGroupOrder": 25,
+				"generation": 8,
+				"trigger": "use-item",
+				"item": "leaf-stone"
+			},
+			{
+				"versionGroup": "brilliant-diamond-shining-pearl",
+				"versionGroupName": "Brilliant Diamond/Shining Pearl",
+				"versionGroupOrder": 25,
+				"generation": 8,
+				"trigger": "level-up",
+				"location": "eterna-forest",
+				"locationRegion": "sinnoh"
 			}
 		]
 	},
@@ -10268,6 +10416,23 @@
 				"trigger": "level-up",
 				"location": "mount-lanakila",
 				"locationRegion": "alola"
+			},
+			{
+				"versionGroup": "brilliant-diamond-shining-pearl",
+				"versionGroupName": "Brilliant Diamond/Shining Pearl",
+				"versionGroupOrder": 25,
+				"generation": 8,
+				"trigger": "use-item",
+				"item": "ice-stone"
+			},
+			{
+				"versionGroup": "brilliant-diamond-shining-pearl",
+				"versionGroupName": "Brilliant Diamond/Shining Pearl",
+				"versionGroupOrder": 25,
+				"generation": 8,
+				"trigger": "level-up",
+				"location": "sinnoh-route-217",
+				"locationRegion": "sinnoh"
 			}
 		]
 	},
@@ -10294,6 +10459,15 @@
 				"generation": 4,
 				"trigger": "level-up",
 				"heldItem": "razor-fang",
+				"timeOfDay": "night"
+			},
+			{
+				"versionGroup": "legends-arceus",
+				"versionGroupName": "Legends: Arceus",
+				"versionGroupOrder": 26,
+				"generation": 8,
+				"trigger": "use-item",
+				"item": "razor-fang",
 				"timeOfDay": "night"
 			}
 		]
@@ -10346,6 +10520,14 @@
 				"generation": 4,
 				"trigger": "trade",
 				"heldItem": "dubious-disc"
+			},
+			{
+				"versionGroup": "legends-arceus",
+				"versionGroupName": "Legends: Arceus",
+				"versionGroupOrder": 26,
+				"generation": 8,
+				"trigger": "use-item",
+				"item": "dubious-disc"
 			}
 		]
 	},
@@ -10453,6 +10635,15 @@
 				"trigger": "level-up",
 				"location": "new-mauville",
 				"locationRegion": "hoenn"
+			},
+			{
+				"versionGroup": "brilliant-diamond-shining-pearl",
+				"versionGroupName": "Brilliant Diamond/Shining Pearl",
+				"versionGroupOrder": 25,
+				"generation": 8,
+				"trigger": "level-up",
+				"location": "mt-coronet",
+				"locationRegion": "sinnoh"
 			}
 		]
 	},
@@ -10478,6 +10669,14 @@
 				"generation": 4,
 				"trigger": "trade",
 				"heldItem": "reaper-cloth"
+			},
+			{
+				"versionGroup": "legends-arceus",
+				"versionGroupName": "Legends: Arceus",
+				"versionGroupOrder": 26,
+				"generation": 8,
+				"trigger": "use-item",
+				"item": "reaper-cloth"
 			}
 		]
 	},
@@ -18685,6 +18884,16 @@
 				"location": "dusty-bowl",
 				"locationRegion": "galar",
 				"minDamageTaken": 49
+			},
+			{
+				"versionGroup": "legends-za",
+				"versionGroupName": "Legends: Z-A",
+				"versionGroupOrder": 30,
+				"generation": 9,
+				"trigger": "take-damage",
+				"location": "lumiose-city",
+				"locationRegion": "kalos",
+				"minDamageTaken": 49
 			}
 		]
 	},
@@ -19595,6 +19804,15 @@
 				"versionGroupName": "Legends: Arceus",
 				"versionGroupOrder": 26,
 				"generation": 8,
+				"trigger": "use-item",
+				"item": "razor-claw",
+				"timeOfDay": "day"
+			},
+			{
+				"versionGroup": "scarlet-violet",
+				"versionGroupName": "Scarlet/Violet",
+				"versionGroupOrder": 27,
+				"generation": 9,
 				"trigger": "level-up",
 				"heldItem": "razor-claw",
 				"timeOfDay": "day"

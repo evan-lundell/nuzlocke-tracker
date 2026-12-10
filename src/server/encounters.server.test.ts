@@ -16,6 +16,7 @@ import {
 	resolveRuleType,
 	saveEncounter,
 	setBattleCompleted,
+	setPokemonForm,
 	setPokemonState,
 } from "./encounters.server";
 import { createRun, deleteRun, listRuns } from "./runs.server";
@@ -271,7 +272,7 @@ describe("evolution", () => {
 	it("lists every evolution option", () => {
 		const { mon } = catchOne(133);
 		expect(mon.evolutions.map((e) => e.name)).toEqual(["Vaporeon", "Jolteon"]);
-		expect(catchOne(19).mon.evolutions).toEqual([]);
+		expect(catchOne(1).mon.evolutions).toEqual([]);
 	});
 
 	it("includes base stats, the slug, and how to evolve in the run's game", () => {
@@ -337,6 +338,154 @@ describe("evolution", () => {
 		expect(() =>
 			evolvePokemon(db, { encounterId: mon.id, speciesId: 17, ruleType: null }),
 		).toThrow(/Only living/);
+	});
+});
+
+describe("forms", () => {
+	const ROTOM = 479;
+	const HEAT_ROTOM = 10058;
+	const WASH_ROTOM = 10059;
+	const ALOLAN_RATTATA = 10193;
+	const ALOLAN_RATICATE = 10194;
+
+	function catchForm(
+		speciesId: number,
+		formId: number | null,
+		ruleType: string | null = null,
+	) {
+		const { db, runId } = setup();
+		const loc = addCustomLocation(db, { runId, name: "Spot", sortOrder: null });
+		saveEncounter(db, {
+			runId,
+			locationId: loc.id,
+			speciesId,
+			formId,
+			nickname: "",
+			outcome: "caught",
+			ruleType,
+		});
+		const mon = () => listCaught(db, runId)[0];
+		return { db, runId, locationId: loc.id, mon };
+	}
+
+	it("shows a form's name, types and stats in place of the species'", () => {
+		const { db, runId, mon } = catchForm(ROTOM, HEAT_ROTOM, "fire");
+		expect(mon()).toMatchObject({
+			speciesId: ROTOM,
+			formId: HEAT_ROTOM,
+			speciesName: "Heat Rotom",
+			speciesSlug: "rotom",
+			types: ["electric", "fire"],
+			ruleType: "fire",
+			attack: 65,
+		});
+		expect(listRunLocations(db, runId).find((l) => l.formId)).toMatchObject({
+			speciesName: "Heat Rotom",
+			speciesTypes: ["electric", "fire"],
+		});
+		expect(exportEncounters(db, runId).encounters[0]).toMatchObject({
+			speciesName: "Heat Rotom",
+			types: ["electric", "fire"],
+		});
+	});
+
+	it("rejects a form of another species", () => {
+		expect(() => catchForm(16, HEAT_ROTOM)).toThrow(/forms/);
+	});
+
+	it("drops the form when the species is cleared", () => {
+		const { db, runId, locationId } = catchForm(19, ALOLAN_RATTATA);
+		saveEncounter(db, {
+			runId,
+			locationId,
+			speciesId: null,
+			formId: ALOLAN_RATTATA,
+			nickname: "",
+			outcome: "failed",
+		});
+		expect(listRunLocations(db, runId).find((l) => l.encounterId)?.formId).toBe(
+			null,
+		);
+	});
+
+	it("offers form changes only for species that can change form", () => {
+		expect(catchForm(ROTOM, null, "ghost").mon().forms).toEqual([
+			{ id: null, name: "Rotom", types: ["electric", "ghost"] },
+			{ id: HEAT_ROTOM, name: "Heat Rotom", types: ["electric", "fire"] },
+			{ id: WASH_ROTOM, name: "Wash Rotom", types: ["electric", "water"] },
+		]);
+		expect(catchForm(19, ALOLAN_RATTATA).mon().forms).toEqual([]);
+	});
+
+	it("changes form, keeping the rule type when the new form has it", () => {
+		const { db, mon } = catchForm(ROTOM, null, "electric");
+		setPokemonForm(db, {
+			encounterId: mon().id,
+			formId: WASH_ROTOM,
+			ruleType: null,
+		});
+		expect(mon()).toMatchObject({
+			formId: WASH_ROTOM,
+			types: ["electric", "water"],
+			ruleType: "electric",
+		});
+
+		// ghost isn't a Wash Rotom type, so a new one has to be picked
+		const ghost = catchForm(ROTOM, null, "ghost");
+		setPokemonForm(ghost.db, {
+			encounterId: ghost.mon().id,
+			formId: HEAT_ROTOM,
+			ruleType: null,
+		});
+		expect(ghost.mon().ruleType).toBe(null);
+
+		setPokemonForm(db, { encounterId: mon().id, formId: null, ruleType: null });
+		expect(mon()).toMatchObject({ formId: null, speciesName: "Rotom" });
+		expect(() =>
+			setPokemonForm(db, {
+				encounterId: mon().id,
+				formId: ALOLAN_RATTATA,
+				ruleType: null,
+			}),
+		).toThrow(/forms/);
+	});
+
+	it("lists each evolution form, suggesting the same kind of form", () => {
+		const alolan = catchForm(19, ALOLAN_RATTATA, "dark").mon();
+		expect(
+			alolan.evolutions.map((e) => [e.name, e.formId, e.suggested]),
+		).toEqual([
+			["Raticate", null, false],
+			["Alolan Raticate", ALOLAN_RATICATE, true],
+		]);
+		const kanto = catchForm(19, null).mon();
+		expect(kanto.evolutions.map((e) => [e.name, e.suggested])).toEqual([
+			["Raticate", true],
+			["Alolan Raticate", false],
+		]);
+	});
+
+	it("evolves into a form", () => {
+		const { db, mon } = catchForm(19, ALOLAN_RATTATA, "dark");
+		evolvePokemon(db, {
+			encounterId: mon().id,
+			speciesId: 20,
+			formId: ALOLAN_RATICATE,
+			ruleType: null,
+		});
+		expect(mon()).toMatchObject({
+			speciesName: "Alolan Raticate",
+			formId: ALOLAN_RATICATE,
+			ruleType: "dark",
+		});
+		expect(() =>
+			evolvePokemon(db, {
+				encounterId: mon().id,
+				speciesId: 20,
+				formId: ALOLAN_RATTATA,
+				ruleType: null,
+			}),
+		).toThrow();
 	});
 });
 

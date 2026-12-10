@@ -4,6 +4,7 @@ import {
 	ArchiveIcon,
 	ExternalLinkIcon,
 	InfoIcon,
+	RefreshCwIcon,
 	SkullIcon,
 	SparklesIcon,
 	UsersIcon,
@@ -29,6 +30,7 @@ import { cn } from "#/lib/utils";
 import {
 	evolvePokemonFn,
 	getCaughtFn,
+	setPokemonFormFn,
 	setPokemonStateFn,
 } from "#/server/encounters.functions";
 
@@ -56,8 +58,10 @@ function TeamPage() {
 	const caught = Route.useLoaderData();
 	const [setState, pending] = useAction(useServerFn(setPokemonStateFn));
 	const [evolve, evolving] = useAction(useServerFn(evolvePokemonFn));
+	const [setForm, changingForm] = useAction(useServerFn(setPokemonFormFn));
 	const [dying, setDying] = useState<Mon | null>(null);
 	const [evolvingMon, setEvolvingMon] = useState<Mon | null>(null);
+	const [formMon, setFormMon] = useState<Mon | null>(null);
 	const [infoMon, setInfoMon] = useState<Mon | null>(null);
 
 	const move = (mon: Mon, state: PokemonState) => {
@@ -96,9 +100,10 @@ function TeamPage() {
 									<MonCard
 										key={mon.id}
 										mon={mon}
-										disabled={pending || evolving}
+										disabled={pending || evolving || changingForm}
 										onMove={(state) => move(mon, state)}
 										onEvolve={() => setEvolvingMon(mon)}
+										onChangeForm={() => setFormMon(mon)}
 										onInfo={() => setInfoMon(mon)}
 									/>
 								))
@@ -115,12 +120,26 @@ function TeamPage() {
 				mon={evolvingMon}
 				pending={evolving}
 				onClose={() => setEvolvingMon(null)}
-				onConfirm={async (speciesId, ruleType) => {
+				onConfirm={async (speciesId, formId, ruleType) => {
 					if (!evolvingMon) return;
 					await evolve({
-						data: { encounterId: evolvingMon.id, speciesId, ruleType },
+						data: { encounterId: evolvingMon.id, speciesId, formId, ruleType },
 					});
 					setEvolvingMon(null);
+				}}
+			/>
+
+			<FormDialog
+				key={`form:${formMon?.id}`}
+				mon={formMon}
+				pending={changingForm}
+				onClose={() => setFormMon(null)}
+				onConfirm={async (formId, ruleType) => {
+					if (!formMon) return;
+					const result = await setForm({
+						data: { encounterId: formMon.id, formId, ruleType },
+					});
+					if (result) setFormMon(null);
 				}}
 			/>
 
@@ -144,12 +163,14 @@ function MonCard({
 	disabled,
 	onMove,
 	onEvolve,
+	onChangeForm,
 	onInfo,
 }: {
 	mon: Mon;
 	disabled: boolean;
 	onMove: (state: PokemonState) => void;
 	onEvolve: () => void;
+	onChangeForm: () => void;
 	onInfo: () => void;
 }) {
 	const title = mon.nickname || mon.speciesName || "Unknown";
@@ -159,6 +180,7 @@ function MonCard({
 			<div className="flex items-center gap-2">
 				<Sprite
 					speciesId={mon.speciesId}
+					formId={mon.formId}
 					name={mon.speciesName}
 					className={mon.state === "dead" ? "grayscale" : undefined}
 				/>
@@ -215,6 +237,17 @@ function MonCard({
 						<InfoIcon /> Info
 					</Button>
 				)}
+				{mon.state !== "dead" && mon.forms.length > 0 && (
+					<Button
+						size="sm"
+						variant="ghost"
+						className="h-7 px-2 text-xs"
+						disabled={disabled}
+						onClick={onChangeForm}
+					>
+						<RefreshCwIcon /> Form
+					</Button>
+				)}
 				{mon.state !== "dead" && mon.evolutions.length > 0 && (
 					<Button
 						size="sm"
@@ -240,13 +273,24 @@ function EvolveDialog({
 	mon: Mon | null;
 	pending: boolean;
 	onClose: () => void;
-	onConfirm: (speciesId: number, ruleType: string | null) => Promise<void>;
+	onConfirm: (
+		speciesId: number,
+		formId: number | null,
+		ruleType: string | null,
+	) => Promise<void>;
 }) {
 	const options = mon?.evolutions ?? [];
-	const [targetId, setTargetId] = useState<number | null>(
-		options.length === 1 ? options[0].id : null,
+	const key = (o: Evolution) => `${o.id}:${o.formId}`;
+	// Start on the only option, or the only one in the same kind of form
+	const suggested = options.filter((o) => o.suggested);
+	const [targetKey, setTargetKey] = useState<string | null>(
+		options.length === 1
+			? key(options[0])
+			: suggested.length === 1
+				? key(suggested[0])
+				: null,
 	);
-	const target = options.find((o) => o.id === targetId);
+	const target = options.find((o) => key(o) === targetKey);
 	// Keep the current rule type when the evolution still has it
 	const [ruleType, setRuleType] = useState<string | null>(null);
 	const keptType =
@@ -262,7 +306,8 @@ function EvolveDialog({
 					className="space-y-4"
 					onSubmit={async (e) => {
 						e.preventDefault();
-						if (target && chosenType) await onConfirm(target.id, chosenType);
+						if (target && chosenType)
+							await onConfirm(target.id, target.formId, chosenType);
 					}}
 				>
 					<DialogHeader>
@@ -274,19 +319,19 @@ function EvolveDialog({
 							<legend className="mb-2 text-sm font-medium">Evolves into</legend>
 							{options.map((o) => (
 								<button
-									key={o.id}
+									key={key(o)}
 									type="button"
-									aria-pressed={o.id === targetId}
+									aria-pressed={key(o) === targetKey}
 									onClick={() => {
-										setTargetId(o.id);
+										setTargetKey(key(o));
 										setRuleType(null);
 									}}
 									className={cn(
 										"flex items-center gap-2 rounded-lg border p-2 text-left text-sm hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-										o.id === targetId && "border-foreground/70 bg-accent",
+										key(o) === targetKey && "border-foreground/70 bg-accent",
 									)}
 								>
-									<Sprite speciesId={o.id} name={o.name} />
+									<Sprite speciesId={o.id} formId={o.formId} name={o.name} />
 									<span className="min-w-0">
 										<span className="block truncate">{o.name}</span>
 										<EvolutionHint evolution={o} />
@@ -300,7 +345,11 @@ function EvolveDialog({
 						<div className="space-y-2">
 							{options.length === 1 && (
 								<div className="flex items-center gap-2">
-									<Sprite speciesId={target.id} name={target.name} />
+									<Sprite
+										speciesId={target.id}
+										formId={target.formId}
+										name={target.name}
+									/>
 									<span>
 										<span className="block font-medium">{target.name}</span>
 										<EvolutionHint evolution={target} />
@@ -416,6 +465,7 @@ function InfoDialog({
 					<DialogTitle className="flex items-center gap-2">
 						<Sprite
 							speciesId={mon?.speciesId ?? null}
+							formId={mon?.formId}
 							name={mon?.speciesName}
 						/>
 						<span className="min-w-0">
@@ -482,8 +532,11 @@ function InfoDialog({
 					{mon?.evolutions.length ? (
 						<ul className="space-y-1">
 							{mon.evolutions.map((e) => (
-								<li key={e.id} className="flex items-center gap-2 text-sm">
-									<Sprite speciesId={e.id} name={e.name} />
+								<li
+									key={`${e.id}:${e.formId}`}
+									className="flex items-center gap-2 text-sm"
+								>
+									<Sprite speciesId={e.id} formId={e.formId} name={e.name} />
 									<span className="min-w-0">
 										<span className="block">{e.name}</span>
 										<EvolutionHint evolution={e} />
@@ -511,6 +564,106 @@ function InfoDialog({
 						</Button>
 					</DialogFooter>
 				)}
+			</DialogContent>
+		</Dialog>
+	);
+}
+
+function FormDialog({
+	mon,
+	pending,
+	onClose,
+	onConfirm,
+}: {
+	mon: Mon | null;
+	pending: boolean;
+	onClose: () => void;
+	onConfirm: (formId: number | null, ruleType: string | null) => Promise<void>;
+}) {
+	const options = mon?.forms ?? [];
+	const [formId, setFormId] = useState<number | null>(mon?.formId ?? null);
+	const target = options.find((o) => o.id === formId);
+	// Keep the current rule type when the new form still has it
+	const [ruleType, setRuleType] = useState<string | null>(null);
+	const keptType =
+		mon?.ruleType && target?.types.includes(mon.ruleType) ? mon.ruleType : null;
+	const chosenType =
+		target?.types.length === 1 ? target.types[0] : (ruleType ?? keptType);
+	const name = mon?.nickname || mon?.speciesName || "Pokémon";
+	const unchanged = formId === (mon?.formId ?? null);
+
+	return (
+		<Dialog open={mon !== null} onOpenChange={(open) => !open && onClose()}>
+			<DialogContent>
+				<form
+					className="space-y-4"
+					onSubmit={async (e) => {
+						e.preventDefault();
+						if (target && chosenType) await onConfirm(target.id, chosenType);
+					}}
+				>
+					<DialogHeader>
+						<DialogTitle>Change {name}'s form</DialogTitle>
+					</DialogHeader>
+
+					<fieldset className="grid max-h-80 grid-cols-2 gap-2 overflow-y-auto p-0.5">
+						<legend className="sr-only">Form</legend>
+						{options.map((o) => (
+							<button
+								key={o.id ?? "default"}
+								type="button"
+								aria-pressed={o.id === formId}
+								onClick={() => {
+									setFormId(o.id);
+									setRuleType(null);
+								}}
+								className={cn(
+									"flex items-center gap-2 rounded-lg border p-2 text-left text-sm hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+									o.id === formId && "border-foreground/70 bg-accent",
+								)}
+							>
+								<Sprite
+									speciesId={mon?.speciesId ?? null}
+									formId={o.id}
+									name={o.name}
+								/>
+								<span className="min-w-0 space-y-1">
+									<span className="block truncate">{o.name}</span>
+									<span className="flex gap-1">
+										{o.types.map((t) => (
+											<TypeBadge key={t} type={t} />
+										))}
+									</span>
+								</span>
+							</button>
+						))}
+					</fieldset>
+
+					{target && target.types.length > 1 && (
+						<div className="space-y-1">
+							<Label>Type that counts for the type rule</Label>
+							<RuleTypePicker
+								types={target.types}
+								value={chosenType}
+								onChange={setRuleType}
+							/>
+						</div>
+					)}
+
+					<DialogFooter>
+						<Button
+							type="submit"
+							disabled={
+								!target ||
+								!chosenType ||
+								pending ||
+								(unchanged && chosenType === mon?.ruleType)
+							}
+						>
+							<RefreshCwIcon /> Change form
+						</Button>
+					</DialogFooter>
+				</form>
 			</DialogContent>
 		</Dialog>
 	);

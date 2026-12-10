@@ -31,6 +31,14 @@ Schema changes: edit `src/db/schema.ts`, then run `pnpm db:generate --name <chan
 
 On startup the app loads that data into SQLite. Your runs and location edits are never touched.
 
+### Forms
+
+Alternate forms that change a Pokémon's types or base stats are included: regional forms (Alolan, Galarian, Hisuian, Paldean), Rotom's appliances, Oricorio's styles, Arceus and Silvally types, and so on. Battle-only forms (Megas, Gigantamax, Aegislash's Blade Forme) and cosmetic ones (Unown, Vivillon) are left out.
+
+- **Encounters:** each form is its own entry in the Pokémon picker ("Alolan Rattata"). It counts as the same evolution line for dupes.
+- **Evolving:** the Evolve dialog lists each form the Pokémon can evolve into and starts on the same kind of form (Alolan Rattata → Alolan Raticate).
+- **Changing form:** Pokémon that can switch forms outside battle (Rotom, Shaymin, Oricorio, Arceus, the Forces of Nature and others, listed in `src/lib/forms.ts`) get a **Form** button on the Team tab. If the new form drops the type that counts for the type rule, pick a new one.
+
 PokeAPI has no location data for Brilliant Diamond/Shining Pearl, Legends: Arceus, Scarlet/Violet or Legends: Z-A. Those games start with only Starter until you add locations on the Locations page.
 
 ### Locations admin
