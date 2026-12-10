@@ -1,12 +1,23 @@
 import { asc } from "drizzle-orm";
 import type { Db } from "#/db/client.server";
-import { games, species } from "#/db/schema";
+import { games, species, speciesForms } from "#/db/schema";
 
 export function listGames(db: Db) {
 	return db.select().from(games).orderBy(asc(games.id)).all();
 }
 
+/** Every species, each with its alternate forms (empty for most). */
 export function listSpecies(db: Db) {
+	const forms = db
+		.select({
+			id: speciesForms.id,
+			speciesId: speciesForms.speciesId,
+			name: speciesForms.name,
+			types: speciesForms.types,
+		})
+		.from(speciesForms)
+		.orderBy(asc(speciesForms.id))
+		.all();
 	return db
 		.select({
 			id: species.id,
@@ -16,5 +27,11 @@ export function listSpecies(db: Db) {
 		})
 		.from(species)
 		.orderBy(asc(species.id))
-		.all();
+		.all()
+		.map((s) => ({
+			...s,
+			forms: forms
+				.filter((f) => f.speciesId === s.id)
+				.map(({ speciesId: _, ...f }) => f),
+		}));
 }

@@ -87,6 +87,33 @@ export const species = sqliteTable("species", {
 	speed: integer("speed"),
 });
 
+/**
+ * A species' alternate forms that differ in types or base stats (Heat Rotom,
+ * Alolan Rattata, Bug Arceus). The default form is the species row itself.
+ */
+export const speciesForms = sqliteTable(
+	"species_forms",
+	{
+		id: integer("id").primaryKey(), // PokeAPI pokemon-form id, above every species id
+		speciesId: integer("species_id")
+			.notNull()
+			.references(() => species.id),
+		slug: text("slug").notNull().unique(),
+		// "Heat Rotom"
+		name: text("name").notNull(),
+		// "Heat Rotom", "Alolan Form", "Sky Forme"
+		formName: text("form_name").notNull(),
+		types: text("types", { mode: "json" }).$type<string[]>().notNull(),
+		hp: integer("hp"),
+		attack: integer("attack"),
+		defense: integer("defense"),
+		specialAttack: integer("special_attack"),
+		specialDefense: integer("special_defense"),
+		speed: integer("speed"),
+	},
+	(t) => [index("species_forms_species_idx").on(t.speciesId)],
+);
+
 export const locationKinds = ["location", "battle"] as const;
 export type LocationKind = (typeof locationKinds)[number];
 
@@ -160,6 +187,8 @@ export const encounters = sqliteTable(
 			.notNull()
 			.references(() => locations.id, { onDelete: "cascade" }),
 		speciesId: integer("species_id").references(() => species.id),
+		// null = the species' default form
+		formId: integer("form_id").references(() => speciesForms.id),
 		nickname: text("nickname").notNull().default(""),
 		outcome: text("outcome", { enum: encounterOutcomes }).notNull(),
 		// only set when outcome = caught
@@ -193,6 +222,9 @@ export const battleCompletions = sqliteTable(
 
 export type HallOfFameMember = {
 	speciesId: number | null;
+	// missing in entries saved before forms existed
+	formId?: number | null;
+	// the form's name when it has one ("Heat Rotom")
 	speciesName: string | null;
 	nickname: string;
 	types: string[];
@@ -217,6 +249,7 @@ export const hallOfFame = sqliteTable("hall_of_fame", {
 
 export type Game = typeof games.$inferSelect;
 export type Species = typeof species.$inferSelect;
+export type SpeciesForm = typeof speciesForms.$inferSelect;
 export type Location = typeof locations.$inferSelect;
 export type Run = typeof runs.$inferSelect;
 export type Encounter = typeof encounters.$inferSelect;

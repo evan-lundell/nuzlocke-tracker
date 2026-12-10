@@ -28,6 +28,7 @@ export function enterHallOfFame(db: Db, runId: number) {
 		.filter((m) => m.state === "party")
 		.map((m) => ({
 			speciesId: m.speciesId,
+			formId: m.formId,
 			speciesName: m.speciesName,
 			nickname: m.nickname,
 			types: m.types ?? [],

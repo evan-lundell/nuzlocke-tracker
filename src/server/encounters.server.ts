@@ -10,8 +10,10 @@ import {
 	type PokemonState,
 	runs,
 	species,
+	speciesForms,
 } from "#/db/schema";
 import { methodsForGame } from "#/lib/evolution-methods";
+import { CHANGEABLE_FORM_SPECIES, formSuffix } from "#/lib/forms";
 import { getRun } from "./runs.server";
 
 export const PARTY_SIZE = 6;
@@ -98,8 +100,11 @@ export function listRunLocations(db: Db, runId: number) {
 			isCustom: sql<boolean>`${locations.runId} is not null`.mapWith(Boolean),
 			encounterId: encounters.id,
 			speciesId: encounters.speciesId,
+			formId: encounters.formId,
 			speciesName: species.name,
 			speciesTypes: species.types,
+			formName: speciesForms.name,
+			formTypes: speciesForms.types,
 			nickname: encounters.nickname,
 			outcome: encounters.outcome,
 			state: encounters.state,
@@ -111,6 +116,7 @@ export function listRunLocations(db: Db, runId: number) {
 			and(eq(encounters.locationId, locations.id), eq(encounters.runId, runId)),
 		)
 		.leftJoin(species, eq(species.id, encounters.speciesId))
+		.leftJoin(speciesForms, eq(speciesForms.id, encounters.formId))
 		.leftJoin(
 			battleCompletions,
 			and(
@@ -130,14 +136,38 @@ export function listRunLocations(db: Db, runId: number) {
 			),
 		)
 		.all()
+		.map(({ formName, formTypes, ...row }) => ({
+			...row,
+			// the form's name and types stand in for the species'
+			speciesName: formName ?? row.speciesName,
+			speciesTypes: formTypes ?? row.speciesTypes,
+		}))
 		.sort(compareLocations);
 }
 
+/** Every alternate form of these species, by species id. */
+function formsBySpecies(db: Db, speciesIds: number[]) {
+	const byId = new Map<number, (typeof speciesForms.$inferSelect)[]>();
+	if (speciesIds.length === 0) return byId;
+	const rows = db
+		.select()
+		.from(speciesForms)
+		.where(inArray(speciesForms.speciesId, speciesIds))
+		.orderBy(speciesForms.id)
+		.all();
+	for (const f of rows) {
+		byId.set(f.speciesId, [...(byId.get(f.speciesId) ?? []), f]);
+	}
+	return byId;
+}
+
 export function listCaught(db: Db, runId: number) {
-	const caught = db
+	const rows = db
 		.select({
 			id: encounters.id,
 			speciesId: encounters.speciesId,
+			formId: encounters.formId,
+			formSlug: speciesForms.slug,
 			speciesName: species.name,
 			speciesSlug: species.slug,
 			types: species.types,
@@ -156,18 +186,20 @@ export function listCaught(db: Db, runId: number) {
 		.from(encounters)
 		.innerJoin(locations, eq(locations.id, encounters.locationId))
 		.leftJoin(species, eq(species.id, encounters.speciesId))
+		.leftJoin(speciesForms, eq(speciesForms.id, encounters.formId))
 		.where(and(eq(encounters.runId, runId), eq(encounters.outcome, "caught")))
 		.orderBy(encounters.createdAt, encounters.id)
 		.all();
 
 	// What each caught species can evolve into (several for e.g. Eevee)
 	const speciesIds = [
-		...new Set(caught.flatMap((c) => (c.speciesId ? [c.speciesId] : []))),
+		...new Set(rows.flatMap((c) => (c.speciesId ? [c.speciesId] : []))),
 	];
 	const evolutions = speciesIds.length
 		? db
 				.select({
 					id: species.id,
+					slug: species.slug,
 					name: species.name,
 					types: species.types,
 					evolvesFromId: species.evolvesFromId,
@@ -191,18 +223,71 @@ export function listCaught(db: Db, runId: number) {
 				.where(eq(runs.id, runId))
 				.get()
 		: undefined;
-	return caught.map((c) => ({
-		...c,
-		evolutions: evolutions
-			.filter((e) => e.evolvesFromId === c.speciesId)
-			.map(({ evolvesFromId: _, evolutionMethods, ...e }) => ({
-				...e,
-				// methods is empty when this game has no way to evolve it
-				...(game
-					? methodsForGame(evolutionMethods, game)
-					: { methods: [], varies: false }),
-			})),
-	}));
+	const forms = formsBySpecies(db, [
+		...speciesIds,
+		...evolutions.map((e) => e.id),
+	]);
+
+	return rows.map(({ formSlug, ...c }) => {
+		const form = forms.get(c.speciesId ?? -1)?.find((f) => f.id === c.formId);
+		const suffix = formSuffix(c.speciesSlug ?? "", formSlug);
+		const changeable = CHANGEABLE_FORM_SPECIES.has(c.speciesSlug ?? "");
+		return {
+			...c,
+			// the form's name, types and stats stand in for the species'
+			...(form && {
+				speciesName: form.name,
+				types: form.types,
+				hp: form.hp,
+				attack: form.attack,
+				defense: form.defense,
+				specialAttack: form.specialAttack,
+				specialDefense: form.specialDefense,
+				speed: form.speed,
+			}),
+			// forms it can switch between outside battle, default first; empty
+			// when its form is fixed
+			forms:
+				changeable && c.speciesId !== null
+					? [
+							{ id: null, name: c.speciesName ?? "", types: c.types ?? [] },
+							...(forms.get(c.speciesId) ?? []).map((f) => ({
+								id: f.id,
+								name: f.name,
+								types: f.types,
+							})),
+						]
+					: [],
+			// one entry per form it can evolve into (Raichu and Alolan Raichu)
+			evolutions: evolutions
+				.filter((e) => e.evolvesFromId === c.speciesId)
+				.flatMap(({ evolvesFromId: _, evolutionMethods, slug, ...e }) => {
+					// methods is empty when this game has no way to evolve it
+					const how = game
+						? methodsForGame(evolutionMethods, game)
+						: { methods: [], varies: false };
+					// a changeable form (Silvally's) is picked after evolving
+					const targetForms = CHANGEABLE_FORM_SPECIES.has(slug)
+						? []
+						: (forms.get(e.id) ?? []);
+					return [
+						{ ...e, formId: null as number | null, formSlug: null },
+						...targetForms.map((f) => ({
+							...e,
+							formId: f.id as number | null,
+							formSlug: f.slug,
+							name: f.name,
+							types: f.types,
+						})),
+					].map(({ formSlug: targetSlug, ...option }) => ({
+						...option,
+						...how,
+						// the same kind of form as now (Alolan stays Alolan)
+						suggested: formSuffix(slug, targetSlug) === suffix,
+					}));
+				}),
+		};
+	});
 }
 
 /** A run's logged encounters and its battles in game order, for saving to a file. */
@@ -215,6 +300,8 @@ export function exportEncounters(db: Db, runId: number) {
 			sortOrder: locations.sortOrder,
 			speciesName: species.name,
 			types: species.types,
+			formName: speciesForms.name,
+			formTypes: speciesForms.types,
 			nickname: encounters.nickname,
 			outcome: encounters.outcome,
 			state: encounters.state,
@@ -225,16 +312,21 @@ export function exportEncounters(db: Db, runId: number) {
 		.from(encounters)
 		.innerJoin(locations, eq(locations.id, encounters.locationId))
 		.leftJoin(species, eq(species.id, encounters.speciesId))
+		.leftJoin(speciesForms, eq(speciesForms.id, encounters.formId))
 		.where(eq(encounters.runId, runId))
 		.all()
 		.sort(compareLocations);
 
 	return {
 		run: { name: run.name, game: run.gameName, status: run.status },
-		encounters: rows.map(({ locationName, sortOrder: _, ...row }) => ({
-			location: locationName,
-			...row,
-		})),
+		encounters: rows.map(
+			({ locationName, sortOrder: _, formName, formTypes, ...row }) => ({
+				location: locationName,
+				...row,
+				speciesName: formName ?? row.speciesName,
+				types: formTypes ?? row.types,
+			}),
+		),
 		battles: listRunLocations(db, runId)
 			.filter((l) => l.kind === "battle")
 			.map((l) => ({
@@ -276,20 +368,17 @@ export function saveEncounter(
 		runId: number;
 		locationId: number;
 		speciesId: number | null;
+		formId?: number | null;
 		nickname: string;
 		outcome: EncounterOutcome;
 		ruleType?: string | null;
 	},
 ) {
 	requireRunLocation(db, input.runId, input.locationId);
+	const formId = input.speciesId ? (input.formId ?? null) : null;
 	const types = input.speciesId
-		? db
-				.select({ types: species.types })
-				.from(species)
-				.where(eq(species.id, input.speciesId))
-				.get()?.types
+		? speciesTypes(db, input.speciesId, formId)
 		: undefined;
-	if (input.speciesId && !types) throw new Error("Unknown Pokémon");
 	const existing = db
 		.select({ state: encounters.state })
 		.from(encounters)
@@ -305,6 +394,7 @@ export function saveEncounter(
 	const state = input.outcome === "caught" ? (existing?.state ?? "box") : null;
 	const values = {
 		...input,
+		formId,
 		ruleType: resolveRuleType(state, types ?? [], input.ruleType ?? null),
 		state,
 		causeOfDeath: state === "dead" ? undefined : "",
@@ -316,6 +406,31 @@ export function saveEncounter(
 			set: values,
 		})
 		.run();
+}
+
+/**
+ * The types of a species, or of one of its forms (null = the default form).
+ * Throws when the form isn't one of that species'.
+ */
+function speciesTypes(db: Db, speciesId: number, formId: number | null) {
+	if (formId === null) {
+		const row = db
+			.select({ types: species.types })
+			.from(species)
+			.where(eq(species.id, speciesId))
+			.get();
+		if (!row) throw new Error("Unknown Pokémon");
+		return row.types;
+	}
+	const form = db
+		.select({ types: speciesForms.types })
+		.from(speciesForms)
+		.where(
+			and(eq(speciesForms.id, formId), eq(speciesForms.speciesId, speciesId)),
+		)
+		.get();
+	if (!form) throw new Error("That isn't one of this Pokémon's forms");
+	return form.types;
 }
 
 /**
@@ -423,7 +538,12 @@ export function setPokemonState(
  */
 export function evolvePokemon(
 	db: Db,
-	input: { encounterId: number; speciesId: number; ruleType: string | null },
+	input: {
+		encounterId: number;
+		speciesId: number;
+		formId?: number | null;
+		ruleType: string | null;
+	},
 ) {
 	const enc = db
 		.select({
@@ -440,7 +560,7 @@ export function evolvePokemon(
 		throw new Error("Only living caught Pokémon can evolve");
 	}
 	const target = db
-		.select({ types: species.types, evolvesFromId: species.evolvesFromId })
+		.select({ evolvesFromId: species.evolvesFromId })
 		.from(species)
 		.where(eq(species.id, input.speciesId))
 		.get();
@@ -451,16 +571,63 @@ export function evolvePokemon(
 	) {
 		throw new Error("That isn't an evolution of this Pokémon");
 	}
+	const formId = input.formId ?? null;
+	const types = speciesTypes(db, input.speciesId, formId);
 
 	db.update(encounters)
 		.set({
 			speciesId: input.speciesId,
+			formId,
 			ruleType: resolveRuleType(
 				enc.state,
-				target.types,
+				types,
 				input.ruleType ?? enc.ruleType,
 			),
 		})
 		.where(eq(encounters.id, input.encounterId))
 		.run();
+}
+
+/**
+ * Switches a caught Pokémon to another of its species' forms (null = the
+ * default), e.g. Rotom into Heat Rotom. The rule type carries over when the
+ * new form still has it.
+ */
+export function setPokemonForm(
+	db: Db,
+	input: {
+		encounterId: number;
+		formId: number | null;
+		ruleType: string | null;
+	},
+) {
+	const enc = db
+		.select({
+			speciesId: encounters.speciesId,
+			outcome: encounters.outcome,
+			state: encounters.state,
+			ruleType: encounters.ruleType,
+		})
+		.from(encounters)
+		.where(eq(encounters.id, input.encounterId))
+		.get();
+	if (!enc) throw new Error("Encounter not found");
+	if (enc.outcome !== "caught" || enc.speciesId === null) {
+		throw new Error("Only caught Pokémon can change form");
+	}
+	const types = speciesTypes(db, enc.speciesId, input.formId);
+
+	db.update(encounters)
+		.set({
+			formId: input.formId,
+			ruleType: resolveRuleType(
+				enc.state,
+				types,
+				input.ruleType ?? enc.ruleType,
+			),
+		})
+		.where(eq(encounters.id, input.encounterId))
+		.run();
+	// useAction reads undefined as failure
+	return { formId: input.formId };
 }

@@ -87,7 +87,11 @@ function HallOfFamePage() {
 									key={m.id}
 									className="flex items-center gap-2 rounded-lg border py-1 pr-3 pl-1"
 								>
-									<Sprite speciesId={m.speciesId} name={m.speciesName} />
+									<Sprite
+										speciesId={m.speciesId}
+										formId={m.formId}
+										name={m.speciesName}
+									/>
 									<span className="text-sm font-medium">
 										{m.nickname || m.speciesName}
 									</span>
@@ -246,6 +250,7 @@ function Ceremony({
 						<div className="absolute inset-x-0 bottom-2 mx-auto h-8 w-48 rounded-[50%] bg-[#f5c542]/30 blur-md" />
 						<Sprite
 							speciesId={current.speciesId}
+							formId={current.formId}
 							name={current.speciesName}
 							className="relative size-48 sm:size-64"
 						/>
@@ -273,6 +278,7 @@ function Ceremony({
 							>
 								<Sprite
 									speciesId={m.speciesId}
+									formId={m.formId}
 									name={m.speciesName}
 									className="size-20 sm:size-32"
 								/>

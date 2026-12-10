@@ -263,9 +263,14 @@ export async function drawHallOfFameCard(
 	info: CardInfo,
 ) {
 	const sprites = await Promise.all(
-		info.members.map((m) =>
-			m.speciesId ? loadImage(`/sprites/${m.speciesId}.png`) : null,
-		),
+		info.members.map(async (m) => {
+			if (!m.speciesId) return null;
+			// a form's sprite, or the species' if that one is missing
+			const form = m.formId
+				? await loadImage(`/sprites/${m.formId}.png`)
+				: null;
+			return form ?? loadImage(`/sprites/${m.speciesId}.png`);
+		}),
 	);
 	canvas.width = CARD_WIDTH;
 	canvas.height = CARD_HEIGHT;

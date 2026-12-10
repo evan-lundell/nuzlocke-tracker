@@ -12,6 +12,7 @@ import {
 	listRunLocations,
 	saveEncounter,
 	setBattleCompleted,
+	setPokemonForm,
 	setPokemonState,
 } from "./encounters.server";
 
@@ -34,6 +35,7 @@ export const saveEncounterFn = createServerFn({ method: "POST" })
 	.validator(
 		runLocation.extend({
 			speciesId: id.nullable(),
+			formId: id.nullable(),
 			nickname: z.string().trim().max(40),
 			outcome: z.enum(encounterOutcomes),
 			ruleType: z.string().nullable(),
@@ -78,7 +80,18 @@ export const evolvePokemonFn = createServerFn({ method: "POST" })
 		z.object({
 			encounterId: id,
 			speciesId: id,
+			formId: id.nullable(),
 			ruleType: z.string().nullable(),
 		}),
 	)
 	.handler(({ data }) => evolvePokemon(getDb(), data));
+
+export const setPokemonFormFn = createServerFn({ method: "POST" })
+	.validator(
+		z.object({
+			encounterId: id,
+			formId: id.nullable(),
+			ruleType: z.string().nullable(),
+		}),
+	)
+	.handler(({ data }) => setPokemonForm(getDb(), data));
