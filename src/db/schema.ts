@@ -66,6 +66,12 @@ export type EvolutionMethod = {
 	minDamageTaken?: number;
 };
 
+/** Every ability in the main series, for runs with randomized abilities. */
+export const abilities = sqliteTable("abilities", {
+	id: integer("id").primaryKey(), // PokeAPI ability id
+	name: text("name").notNull(),
+});
+
 /** One ability slot of a species or form, for the generations it applies to. */
 export type SpeciesAbility = {
 	// 1 or 2, or 3 for the hidden ability
@@ -219,6 +225,9 @@ export const encounters = sqliteTable(
 		// The slot rather than the ability itself, so it carries over when the
 		// Pokémon evolves, like in the games. Only set when outcome = caught.
 		abilitySlot: integer("ability_slot"),
+		// set instead of abilitySlot when the ability was picked from the full
+		// list (randomized abilities); stays the same when evolving
+		customAbility: text("custom_ability"),
 		// a name from NATURES, only set when outcome = caught
 		nature: text("nature"),
 		causeOfDeath: text("cause_of_death").notNull().default(""),

@@ -43,7 +43,12 @@ PokeAPI has no location data for Brilliant Diamond/Shining Pearl, Legends: Arceu
 
 ### Natures and abilities
 
-Open **Info** on a Pokémon in the Team tab to record its nature and ability. Only abilities the Pokémon can have in the run's game are offered (Gengar has Levitate through Gen 6, Cursed Body after), and games without natures or abilities don't ask. The ability follows its slot when the Pokémon evolves, as it does in the games. Changing the Pokémon on the Encounters tab clears its ability.
+Open **Info** on a Pokémon in the Team tab to record its nature and ability. Games without natures or abilities don't ask.
+
+- **Normal abilities** lists what the Pokémon can have in the run's game (Gengar has Levitate through Gen 6, Cursed Body after). The ability follows its slot when the Pokémon evolves, as it does in the games.
+- **Any ability** lists every ability in the series, for runs with randomized abilities. It stays the same when the Pokémon evolves, so pick again if your randomizer changes it.
+
+Changing the Pokémon on the Encounters tab clears its ability.
 
 ### Locations admin
 

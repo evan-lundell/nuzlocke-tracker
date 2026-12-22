@@ -1,6 +1,7 @@
 import { and, eq, inArray, isNotNull, isNull, or, sql } from "drizzle-orm";
 import type { Db } from "#/db/client.server";
 import {
+	abilities as abilitiesTable,
 	battleCompletions,
 	type EncounterOutcome,
 	encounters,
@@ -12,7 +13,12 @@ import {
 	species,
 	speciesForms,
 } from "#/db/schema";
-import { abilitiesForGame, abilityInSlot } from "#/lib/abilities";
+import {
+	type AbilityChoice,
+	abilitiesForGame,
+	abilityInSlot,
+	hasAbilities,
+} from "#/lib/abilities";
 import { methodsForGame } from "#/lib/evolution-methods";
 import { CHANGEABLE_FORM_SPECIES, formSuffix } from "#/lib/forms";
 import { hasNatures, NATURES } from "#/lib/natures";
@@ -194,6 +200,7 @@ export function listCaught(db: Db, runId: number) {
 			speciesAbilities: species.abilities,
 			formAbilities: speciesForms.abilities,
 			abilitySlot: encounters.abilitySlot,
+			customAbility: encounters.customAbility,
 			nature: encounters.nature,
 			hp: species.hp,
 			attack: species.attack,
@@ -239,12 +246,13 @@ export function listCaught(db: Db, runId: number) {
 		...evolutions.map((e) => e.id),
 	]);
 
-	return rows.map(({ formSlug, speciesAbilities, formAbilities, ...c }) => {
+	return rows.map(({ customAbility, abilitySlot, ...row }) => {
+		const { formSlug, speciesAbilities, formAbilities, ...c } = row;
 		const abilities = abilitiesForGame(
 			formAbilities ?? speciesAbilities ?? [],
 			game,
 		);
-		const ability = abilityInSlot(abilities, c.abilitySlot);
+		const ability = abilityInSlot(abilities, abilitySlot);
 		const form = forms.get(c.speciesId ?? -1)?.find((f) => f.id === c.formId);
 		const suffix = formSuffix(c.speciesSlug ?? "", formSlug);
 		const changeable = CHANGEABLE_FORM_SPECIES.has(c.speciesSlug ?? "");
@@ -261,10 +269,10 @@ export function listCaught(db: Db, runId: number) {
 				specialDefense: form.specialDefense,
 				speed: form.speed,
 			}),
-			// what it can have in this game; empty when the game has no abilities
+			// what it can normally have in this game
 			abilities,
-			ability: ability?.name ?? null,
-			abilitySlot: ability?.slot ?? null,
+			ability: customAbility ?? ability?.name ?? null,
+			hasAbility: hasAbilities(game),
 			hasNature: hasNatures(game.generation),
 			// forms it can switch between outside battle, default first; empty
 			// when its form is fixed
@@ -325,6 +333,7 @@ export function exportEncounters(db: Db, runId: number) {
 			speciesAbilities: species.abilities,
 			formAbilities: speciesForms.abilities,
 			abilitySlot: encounters.abilitySlot,
+			customAbility: encounters.customAbility,
 			nature: encounters.nature,
 			nickname: encounters.nickname,
 			outcome: encounters.outcome,
@@ -352,6 +361,7 @@ export function exportEncounters(db: Db, runId: number) {
 				speciesAbilities,
 				formAbilities,
 				abilitySlot,
+				customAbility,
 				...row
 			}) => ({
 				location: locationName,
@@ -359,10 +369,12 @@ export function exportEncounters(db: Db, runId: number) {
 				speciesName: formName ?? row.speciesName,
 				types: formTypes ?? row.types,
 				ability:
+					customAbility ??
 					abilityInSlot(
 						abilitiesForGame(formAbilities ?? speciesAbilities ?? [], game),
 						abilitySlot,
-					)?.name ?? null,
+					)?.name ??
+					null,
 			}),
 		),
 		battles: listRunLocations(db, runId)
@@ -434,6 +446,10 @@ export function saveEncounter(
 
 	// New catches land in the box; re-saving a catch keeps where it is now
 	const state = input.outcome === "caught" ? (existing?.state ?? "box") : null;
+	const keepAbility =
+		state !== null &&
+		existing?.speciesId === input.speciesId &&
+		existing.formId === formId;
 	const values = {
 		...input,
 		formId,
@@ -443,12 +459,8 @@ export function saveEncounter(
 		// Set from the Team tab, so leave them alone (undefined) unless they no
 		// longer apply: another species or form has its own abilities
 		nature: state ? undefined : null,
-		abilitySlot:
-			state &&
-			existing?.speciesId === input.speciesId &&
-			existing.formId === formId
-				? undefined
-				: null,
+		abilitySlot: keepAbility ? undefined : null,
+		customAbility: keepAbility ? undefined : null,
 	};
 	db.insert(encounters)
 		.values(values)
@@ -684,14 +696,15 @@ export function setPokemonForm(
 }
 
 /**
- * Records a caught Pokémon's ability (by slot) and/or nature. Fields left out
- * are unchanged; null clears one.
+ * Records a caught Pokémon's ability and/or nature. Fields left out are
+ * unchanged; null clears one. An ability is one of the Pokémon's own slots, or
+ * any ability by name for runs that randomize them.
  */
 export function setPokemonTraits(
 	db: Db,
 	input: {
 		encounterId: number;
-		abilitySlot?: number | null;
+		ability?: AbilityChoice | null;
 		nature?: string | null;
 	},
 ) {
@@ -711,10 +724,25 @@ export function setPokemonTraits(
 	if (enc.outcome !== "caught") {
 		throw new Error("Only caught Pokémon have an ability and nature");
 	}
-	const { abilitySlot, nature } = input;
+	const { ability, nature } = input;
+	const abilitySlot = ability && "slot" in ability ? ability.slot : null;
+	const customAbility = ability && "name" in ability ? ability.name : null;
 	const game = requireRunGame(db, enc.runId);
+	if (ability && !hasAbilities(game)) {
+		throw new Error("This game doesn't have abilities");
+	}
 	if (
-		abilitySlot != null &&
+		customAbility !== null &&
+		!db
+			.select({ id: abilitiesTable.id })
+			.from(abilitiesTable)
+			.where(eq(abilitiesTable.name, customAbility))
+			.get()
+	) {
+		throw new Error("Unknown ability");
+	}
+	if (
+		abilitySlot !== null &&
 		!abilitiesForGame(
 			enc.formAbilities ?? enc.speciesAbilities ?? [],
 			game,
@@ -731,9 +759,12 @@ export function setPokemonTraits(
 		}
 	}
 
-	if (abilitySlot !== undefined || nature !== undefined) {
+	if (ability !== undefined || nature !== undefined) {
 		db.update(encounters)
-			.set({ abilitySlot, nature })
+			.set({
+				nature,
+				...(ability !== undefined && { abilitySlot, customAbility }),
+			})
 			.where(eq(encounters.id, input.encounterId))
 			.run();
 	}

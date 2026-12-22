@@ -101,7 +101,10 @@ export const setPokemonTraitsFn = createServerFn({ method: "POST" })
 	.validator(
 		z.object({
 			encounterId: id,
-			abilitySlot: id.nullable().optional(),
+			ability: z
+				.union([z.object({ slot: id }), z.object({ name: z.string() })])
+				.nullable()
+				.optional(),
 			nature: z.string().nullable().optional(),
 		}),
 	)

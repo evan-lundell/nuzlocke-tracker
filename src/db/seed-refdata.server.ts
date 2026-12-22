@@ -1,11 +1,12 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { Db } from "./client.server";
-import { games, locations, species, speciesForms } from "./schema";
+import { abilities, games, locations, species, speciesForms } from "./schema";
 
 type GameJson = typeof games.$inferSelect;
 type SpeciesJson = typeof species.$inferSelect;
 type FormJson = typeof speciesForms.$inferSelect;
+type AbilityJson = typeof abilities.$inferSelect;
 type LocationJson = { slug: string; name: string; games: string[] };
 
 const readJson = <T>(file: string): T => JSON.parse(readFileSync(file, "utf8"));
@@ -16,7 +17,7 @@ const STARTER_SORT_ORDER = -2;
 
 /**
  * Loads bundled reference data. Safe to run on every startup. Games,
- * species and forms are upserted; locations are insert-only, so names, order and
+ * species, forms and abilities are upserted; locations are insert-only, so names, order and
  * visibility edited on the admin page are never overwritten, and seeded
  * locations keep their ids (matched on game + slug) so encounters stay linked.
  */
@@ -25,9 +26,14 @@ export function seedRefdata(db: Db, dataDir: string) {
 	const speciesRows = readJson<SpeciesJson[]>(
 		path.join(dataDir, "species.json"),
 	);
-	// forms.json is newer than the others, so older data dirs may lack it
+	// forms.json and abilities.json are newer than the others, so older data dirs
+	// may lack them
 	const formsFile = path.join(dataDir, "forms.json");
 	const formRows = existsSync(formsFile) ? readJson<FormJson[]>(formsFile) : [];
+	const abilitiesFile = path.join(dataDir, "abilities.json");
+	const abilityRows = existsSync(abilitiesFile)
+		? readJson<AbilityJson[]>(abilitiesFile)
+		: [];
 	const locationRows = readJson<LocationJson[]>(
 		path.join(dataDir, "locations.json"),
 	);
@@ -51,6 +57,13 @@ export function seedRefdata(db: Db, dataDir: string) {
 			tx.insert(speciesForms)
 				.values(f)
 				.onConflictDoUpdate({ target: speciesForms.id, set: f })
+				.run();
+		}
+
+		for (const a of abilityRows) {
+			tx.insert(abilities)
+				.values(a)
+				.onConflictDoUpdate({ target: abilities.id, set: a })
 				.run();
 		}
 

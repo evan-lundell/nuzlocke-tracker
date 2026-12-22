@@ -10,6 +10,7 @@ import {
 	UsersIcon,
 } from "lucide-react";
 import { useRef, useState } from "react";
+import { AbilityPicker } from "#/components/ability-picker";
 import { RuleTypePicker } from "#/components/rule-type-picker";
 import { Sprite } from "#/components/sprite";
 import { TypeBadge } from "#/components/type-badge";
@@ -42,10 +43,16 @@ import {
 	setPokemonStateFn,
 	setPokemonTraitsFn,
 } from "#/server/encounters.functions";
+import { getAbilitiesFn } from "#/server/refdata.functions";
 
 export const Route = createFileRoute("/runs/$runId/team")({
-	loader: ({ params }) =>
-		getCaughtFn({ data: { runId: Number(params.runId) } }),
+	loader: async ({ params }) => {
+		const [caught, abilities] = await Promise.all([
+			getCaughtFn({ data: { runId: Number(params.runId) } }),
+			getAbilitiesFn(),
+		]);
+		return { caught, abilities };
+	},
 	component: TeamPage,
 });
 
@@ -64,7 +71,7 @@ const MOVES = {
 } as const;
 
 function TeamPage() {
-	const caught = Route.useLoaderData();
+	const { caught } = Route.useLoaderData();
 	const [setState, pending] = useAction(useServerFn(setPokemonStateFn));
 	const [evolve, evolving] = useAction(useServerFn(evolvePokemonFn));
 	const [setForm, changingForm] = useAction(useServerFn(setPokemonFormFn));
@@ -462,8 +469,9 @@ function EvolutionHint({
 const NOT_SET = "none";
 
 function TraitsSection({ mon }: { mon: Mon }) {
+	const { abilities } = Route.useLoaderData();
 	const [setTraits, pending] = useAction(useServerFn(setPokemonTraitsFn));
-	if (!mon.hasNature && mon.abilities.length === 0) return null;
+	if (!mon.hasNature && !mon.hasAbility) return null;
 
 	return (
 		<section className="grid grid-cols-2 gap-2">
@@ -496,36 +504,19 @@ function TraitsSection({ mon }: { mon: Mon }) {
 					</Select>
 				</div>
 			)}
-			{mon.abilities.length > 0 && (
-				<div className="space-y-1">
+			{mon.hasAbility && (
+				<div className="min-w-0 space-y-1">
 					<Label htmlFor="ability">Ability</Label>
-					<Select
-						value={mon.abilitySlot?.toString() ?? NOT_SET}
+					<AbilityPicker
+						id="ability"
+						value={mon.ability}
+						own={mon.abilities}
+						all={abilities}
 						disabled={pending}
-						onValueChange={(v) =>
-							setTraits({
-								data: {
-									encounterId: mon.id,
-									abilitySlot: v === NOT_SET ? null : Number(v),
-								},
-							})
+						onChange={(ability) =>
+							setTraits({ data: { encounterId: mon.id, ability } })
 						}
-					>
-						<SelectTrigger id="ability" className="w-full">
-							<SelectValue />
-						</SelectTrigger>
-						<SelectContent>
-							<SelectItem value={NOT_SET}>Not set</SelectItem>
-							{mon.abilities.map((a) => (
-								<SelectItem key={a.slot} value={a.slot.toString()}>
-									{a.name}
-									{a.hidden && (
-										<span className="text-muted-foreground"> Hidden</span>
-									)}
-								</SelectItem>
-							))}
-						</SelectContent>
-					</Select>
+					/>
 				</div>
 			)}
 		</section>
