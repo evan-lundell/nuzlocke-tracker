@@ -8,6 +8,13 @@
 		"types": [
 			"psychic"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Pressure",
+				"hidden": false
+			}
+		],
 		"hp": 50,
 		"attack": 180,
 		"defense": 20,
@@ -24,6 +31,13 @@
 		"types": [
 			"psychic"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Pressure",
+				"hidden": false
+			}
+		],
 		"hp": 50,
 		"attack": 70,
 		"defense": 160,
@@ -39,6 +53,13 @@
 		"formName": "Speed Forme",
 		"types": [
 			"psychic"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Pressure",
+				"hidden": false
+			}
 		],
 		"hp": 50,
 		"attack": 95,
@@ -57,6 +78,19 @@
 			"bug",
 			"ground"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Anticipation",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Overcoat",
+				"hidden": true,
+				"minGeneration": 5
+			}
+		],
 		"hp": 60,
 		"attack": 79,
 		"defense": 105,
@@ -74,6 +108,19 @@
 			"bug",
 			"steel"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Anticipation",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Overcoat",
+				"hidden": true,
+				"minGeneration": 5
+			}
+		],
 		"hp": 60,
 		"attack": 69,
 		"defense": 95,
@@ -89,6 +136,13 @@
 		"formName": "Bug Type",
 		"types": [
 			"bug"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Multitype",
+				"hidden": false
+			}
 		],
 		"hp": 120,
 		"attack": 120,
@@ -106,6 +160,13 @@
 		"types": [
 			"dark"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Multitype",
+				"hidden": false
+			}
+		],
 		"hp": 120,
 		"attack": 120,
 		"defense": 120,
@@ -121,6 +182,13 @@
 		"formName": "Dragon Type",
 		"types": [
 			"dragon"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Multitype",
+				"hidden": false
+			}
 		],
 		"hp": 120,
 		"attack": 120,
@@ -138,6 +206,13 @@
 		"types": [
 			"electric"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Multitype",
+				"hidden": false
+			}
+		],
 		"hp": 120,
 		"attack": 120,
 		"defense": 120,
@@ -153,6 +228,13 @@
 		"formName": "Fighting Type",
 		"types": [
 			"fighting"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Multitype",
+				"hidden": false
+			}
 		],
 		"hp": 120,
 		"attack": 120,
@@ -170,6 +252,13 @@
 		"types": [
 			"fire"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Multitype",
+				"hidden": false
+			}
+		],
 		"hp": 120,
 		"attack": 120,
 		"defense": 120,
@@ -185,6 +274,13 @@
 		"formName": "Flying Type",
 		"types": [
 			"flying"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Multitype",
+				"hidden": false
+			}
 		],
 		"hp": 120,
 		"attack": 120,
@@ -202,6 +298,13 @@
 		"types": [
 			"ghost"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Multitype",
+				"hidden": false
+			}
+		],
 		"hp": 120,
 		"attack": 120,
 		"defense": 120,
@@ -217,6 +320,13 @@
 		"formName": "Grass Type",
 		"types": [
 			"grass"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Multitype",
+				"hidden": false
+			}
 		],
 		"hp": 120,
 		"attack": 120,
@@ -234,6 +344,13 @@
 		"types": [
 			"ground"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Multitype",
+				"hidden": false
+			}
+		],
 		"hp": 120,
 		"attack": 120,
 		"defense": 120,
@@ -249,6 +366,13 @@
 		"formName": "Ice Type",
 		"types": [
 			"ice"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Multitype",
+				"hidden": false
+			}
 		],
 		"hp": 120,
 		"attack": 120,
@@ -266,6 +390,13 @@
 		"types": [
 			"poison"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Multitype",
+				"hidden": false
+			}
+		],
 		"hp": 120,
 		"attack": 120,
 		"defense": 120,
@@ -281,6 +412,13 @@
 		"formName": "Psychic Type",
 		"types": [
 			"psychic"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Multitype",
+				"hidden": false
+			}
 		],
 		"hp": 120,
 		"attack": 120,
@@ -298,6 +436,13 @@
 		"types": [
 			"rock"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Multitype",
+				"hidden": false
+			}
+		],
 		"hp": 120,
 		"attack": 120,
 		"defense": 120,
@@ -314,6 +459,13 @@
 		"types": [
 			"steel"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Multitype",
+				"hidden": false
+			}
+		],
 		"hp": 120,
 		"attack": 120,
 		"defense": 120,
@@ -329,6 +481,13 @@
 		"formName": "Water Type",
 		"types": [
 			"water"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Multitype",
+				"hidden": false
+			}
 		],
 		"hp": 120,
 		"attack": 120,
@@ -347,6 +506,13 @@
 			"electric",
 			"fire"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Levitate",
+				"hidden": false
+			}
+		],
 		"hp": 50,
 		"attack": 65,
 		"defense": 107,
@@ -363,6 +529,13 @@
 		"types": [
 			"electric",
 			"water"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Levitate",
+				"hidden": false
+			}
 		],
 		"hp": 50,
 		"attack": 65,
@@ -381,6 +554,13 @@
 			"electric",
 			"ice"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Levitate",
+				"hidden": false
+			}
+		],
 		"hp": 50,
 		"attack": 65,
 		"defense": 107,
@@ -397,6 +577,13 @@
 		"types": [
 			"electric",
 			"flying"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Levitate",
+				"hidden": false
+			}
 		],
 		"hp": 50,
 		"attack": 65,
@@ -415,6 +602,13 @@
 			"electric",
 			"grass"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Levitate",
+				"hidden": false
+			}
+		],
 		"hp": 50,
 		"attack": 65,
 		"defense": 107,
@@ -431,6 +625,13 @@
 		"types": [
 			"ghost",
 			"dragon"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Levitate",
+				"hidden": false
+			}
 		],
 		"hp": 150,
 		"attack": 120,
@@ -449,6 +650,13 @@
 			"grass",
 			"flying"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Serene Grace",
+				"hidden": false
+			}
+		],
 		"hp": 100,
 		"attack": 103,
 		"defense": 75,
@@ -464,6 +672,13 @@
 		"formName": "Therian Forme",
 		"types": [
 			"flying"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Regenerator",
+				"hidden": false
+			}
 		],
 		"hp": 79,
 		"attack": 100,
@@ -482,6 +697,13 @@
 			"electric",
 			"flying"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Volt Absorb",
+				"hidden": false
+			}
+		],
 		"hp": 79,
 		"attack": 105,
 		"defense": 70,
@@ -498,6 +720,13 @@
 		"types": [
 			"ground",
 			"flying"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Intimidate",
+				"hidden": false
+			}
 		],
 		"hp": 89,
 		"attack": 145,
@@ -516,6 +745,13 @@
 			"dragon",
 			"ice"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Teravolt",
+				"hidden": false
+			}
+		],
 		"hp": 125,
 		"attack": 170,
 		"defense": 100,
@@ -533,6 +769,13 @@
 			"dragon",
 			"ice"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Turboblaze",
+				"hidden": false
+			}
+		],
 		"hp": 125,
 		"attack": 120,
 		"defense": 90,
@@ -548,6 +791,13 @@
 		"formName": "Fairy Type",
 		"types": [
 			"fairy"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Multitype",
+				"hidden": false
+			}
 		],
 		"hp": 120,
 		"attack": 120,
@@ -566,6 +816,23 @@
 			"ghost",
 			"grass"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Pickup",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Frisk",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Insomnia",
+				"hidden": true
+			}
+		],
 		"hp": 44,
 		"attack": 66,
 		"defense": 70,
@@ -582,6 +849,23 @@
 		"types": [
 			"ghost",
 			"grass"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Pickup",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Frisk",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Insomnia",
+				"hidden": true
+			}
 		],
 		"hp": 54,
 		"attack": 66,
@@ -600,6 +884,23 @@
 			"ghost",
 			"grass"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Pickup",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Frisk",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Insomnia",
+				"hidden": true
+			}
+		],
 		"hp": 59,
 		"attack": 66,
 		"defense": 70,
@@ -616,6 +917,23 @@
 		"types": [
 			"ghost",
 			"grass"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Pickup",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Frisk",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Insomnia",
+				"hidden": true
+			}
 		],
 		"hp": 55,
 		"attack": 85,
@@ -634,6 +952,23 @@
 			"ghost",
 			"grass"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Pickup",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Frisk",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Insomnia",
+				"hidden": true
+			}
+		],
 		"hp": 75,
 		"attack": 95,
 		"defense": 122,
@@ -651,6 +986,23 @@
 			"ghost",
 			"grass"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Pickup",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Frisk",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Insomnia",
+				"hidden": true
+			}
+		],
 		"hp": 85,
 		"attack": 100,
 		"defense": 122,
@@ -666,6 +1018,18 @@
 		"formName": "Eternal Flower",
 		"types": [
 			"fairy"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Flower Veil",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Symbiosis",
+				"hidden": true
+			}
 		],
 		"hp": 74,
 		"attack": 65,
@@ -684,6 +1048,13 @@
 			"psychic",
 			"dark"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Magician",
+				"hidden": false
+			}
+		],
 		"hp": 80,
 		"attack": 160,
 		"defense": 60,
@@ -700,6 +1071,23 @@
 		"types": [
 			"dark",
 			"normal"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Gluttony",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Hustle",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Thick Fat",
+				"hidden": true
+			}
 		],
 		"hp": 30,
 		"attack": 56,
@@ -718,6 +1106,23 @@
 			"dark",
 			"normal"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Gluttony",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Hustle",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Thick Fat",
+				"hidden": true
+			}
+		],
 		"hp": 75,
 		"attack": 71,
 		"defense": 70,
@@ -734,6 +1139,13 @@
 		"types": [
 			"electric",
 			"psychic"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Surge Surfer",
+				"hidden": false
+			}
 		],
 		"hp": 60,
 		"attack": 85,
@@ -752,6 +1164,18 @@
 			"ice",
 			"steel"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Snow Cloak",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Slush Rush",
+				"hidden": true
+			}
+		],
 		"hp": 50,
 		"attack": 75,
 		"defense": 90,
@@ -769,6 +1193,18 @@
 			"ice",
 			"steel"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Snow Cloak",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Slush Rush",
+				"hidden": true
+			}
+		],
 		"hp": 75,
 		"attack": 100,
 		"defense": 120,
@@ -784,6 +1220,18 @@
 		"formName": "Alolan Form",
 		"types": [
 			"ice"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Snow Cloak",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Snow Warning",
+				"hidden": true
+			}
 		],
 		"hp": 38,
 		"attack": 41,
@@ -802,6 +1250,18 @@
 			"ice",
 			"fairy"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Snow Cloak",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Snow Warning",
+				"hidden": true
+			}
+		],
 		"hp": 73,
 		"attack": 67,
 		"defense": 75,
@@ -818,6 +1278,23 @@
 		"types": [
 			"ground",
 			"steel"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Sand Veil",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Tangling Hair",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Sand Force",
+				"hidden": true
+			}
 		],
 		"hp": 10,
 		"attack": 55,
@@ -836,6 +1313,23 @@
 			"ground",
 			"steel"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Sand Veil",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Tangling Hair",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Sand Force",
+				"hidden": true
+			}
+		],
 		"hp": 35,
 		"attack": 100,
 		"defense": 60,
@@ -852,6 +1346,23 @@
 		"types": [
 			"dark"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Pickup",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Technician",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Rattled",
+				"hidden": true
+			}
+		],
 		"hp": 40,
 		"attack": 35,
 		"defense": 35,
@@ -867,6 +1378,23 @@
 		"formName": "Alolan Form",
 		"types": [
 			"dark"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Fur Coat",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Technician",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Rattled",
+				"hidden": true
+			}
 		],
 		"hp": 65,
 		"attack": 60,
@@ -885,6 +1413,23 @@
 			"rock",
 			"electric"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Magnet Pull",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Sturdy",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Galvanize",
+				"hidden": true
+			}
+		],
 		"hp": 40,
 		"attack": 80,
 		"defense": 100,
@@ -901,6 +1446,23 @@
 		"types": [
 			"rock",
 			"electric"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Magnet Pull",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Sturdy",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Galvanize",
+				"hidden": true
+			}
 		],
 		"hp": 55,
 		"attack": 95,
@@ -919,6 +1481,23 @@
 			"rock",
 			"electric"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Magnet Pull",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Sturdy",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Galvanize",
+				"hidden": true
+			}
+		],
 		"hp": 80,
 		"attack": 120,
 		"defense": 130,
@@ -935,6 +1514,23 @@
 		"types": [
 			"poison",
 			"dark"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Poison Touch",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Gluttony",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Power of Alchemy",
+				"hidden": true
+			}
 		],
 		"hp": 80,
 		"attack": 80,
@@ -953,6 +1549,23 @@
 			"poison",
 			"dark"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Poison Touch",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Gluttony",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Power of Alchemy",
+				"hidden": true
+			}
+		],
 		"hp": 105,
 		"attack": 105,
 		"defense": 75,
@@ -969,6 +1582,18 @@
 		"types": [
 			"grass",
 			"dragon"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Frisk",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Harvest",
+				"hidden": true
+			}
 		],
 		"hp": 95,
 		"attack": 105,
@@ -987,6 +1612,23 @@
 			"fire",
 			"ghost"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Cursed Body",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Lightning Rod",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Rock Head",
+				"hidden": true
+			}
+		],
 		"hp": 60,
 		"attack": 80,
 		"defense": 110,
@@ -1003,6 +1645,13 @@
 		"types": [
 			"dragon",
 			"ground"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Power Construct",
+				"hidden": false
+			}
 		],
 		"hp": 54,
 		"attack": 100,
@@ -1021,6 +1670,13 @@
 			"electric",
 			"flying"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Dancer",
+				"hidden": false
+			}
+		],
 		"hp": 75,
 		"attack": 70,
 		"defense": 70,
@@ -1037,6 +1693,13 @@
 		"types": [
 			"psychic",
 			"flying"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Dancer",
+				"hidden": false
+			}
 		],
 		"hp": 75,
 		"attack": 70,
@@ -1055,6 +1718,13 @@
 			"ghost",
 			"flying"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Dancer",
+				"hidden": false
+			}
+		],
 		"hp": 75,
 		"attack": 70,
 		"defense": 70,
@@ -1070,6 +1740,23 @@
 		"formName": "Midnight Form",
 		"types": [
 			"rock"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Keen Eye",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Vital Spirit",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "No Guard",
+				"hidden": true
+			}
 		],
 		"hp": 85,
 		"attack": 115,
@@ -1087,6 +1774,13 @@
 		"types": [
 			"fighting"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "RKS System",
+				"hidden": false
+			}
+		],
 		"hp": 95,
 		"attack": 95,
 		"defense": 95,
@@ -1102,6 +1796,13 @@
 		"formName": "Type: Flying",
 		"types": [
 			"flying"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "RKS System",
+				"hidden": false
+			}
 		],
 		"hp": 95,
 		"attack": 95,
@@ -1119,6 +1820,13 @@
 		"types": [
 			"poison"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "RKS System",
+				"hidden": false
+			}
+		],
 		"hp": 95,
 		"attack": 95,
 		"defense": 95,
@@ -1134,6 +1842,13 @@
 		"formName": "Type: Ground",
 		"types": [
 			"ground"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "RKS System",
+				"hidden": false
+			}
 		],
 		"hp": 95,
 		"attack": 95,
@@ -1151,6 +1866,13 @@
 		"types": [
 			"rock"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "RKS System",
+				"hidden": false
+			}
+		],
 		"hp": 95,
 		"attack": 95,
 		"defense": 95,
@@ -1166,6 +1888,13 @@
 		"formName": "Type: Bug",
 		"types": [
 			"bug"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "RKS System",
+				"hidden": false
+			}
 		],
 		"hp": 95,
 		"attack": 95,
@@ -1183,6 +1912,13 @@
 		"types": [
 			"ghost"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "RKS System",
+				"hidden": false
+			}
+		],
 		"hp": 95,
 		"attack": 95,
 		"defense": 95,
@@ -1198,6 +1934,13 @@
 		"formName": "Type: Steel",
 		"types": [
 			"steel"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "RKS System",
+				"hidden": false
+			}
 		],
 		"hp": 95,
 		"attack": 95,
@@ -1215,6 +1958,13 @@
 		"types": [
 			"fire"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "RKS System",
+				"hidden": false
+			}
+		],
 		"hp": 95,
 		"attack": 95,
 		"defense": 95,
@@ -1230,6 +1980,13 @@
 		"formName": "Type: Water",
 		"types": [
 			"water"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "RKS System",
+				"hidden": false
+			}
 		],
 		"hp": 95,
 		"attack": 95,
@@ -1247,6 +2004,13 @@
 		"types": [
 			"grass"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "RKS System",
+				"hidden": false
+			}
+		],
 		"hp": 95,
 		"attack": 95,
 		"defense": 95,
@@ -1262,6 +2026,13 @@
 		"formName": "Type: Electric",
 		"types": [
 			"electric"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "RKS System",
+				"hidden": false
+			}
 		],
 		"hp": 95,
 		"attack": 95,
@@ -1279,6 +2050,13 @@
 		"types": [
 			"psychic"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "RKS System",
+				"hidden": false
+			}
+		],
 		"hp": 95,
 		"attack": 95,
 		"defense": 95,
@@ -1294,6 +2072,13 @@
 		"formName": "Type: Ice",
 		"types": [
 			"ice"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "RKS System",
+				"hidden": false
+			}
 		],
 		"hp": 95,
 		"attack": 95,
@@ -1311,6 +2096,13 @@
 		"types": [
 			"dragon"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "RKS System",
+				"hidden": false
+			}
+		],
 		"hp": 95,
 		"attack": 95,
 		"defense": 95,
@@ -1326,6 +2118,13 @@
 		"formName": "Type: Dark",
 		"types": [
 			"dark"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "RKS System",
+				"hidden": false
+			}
 		],
 		"hp": 95,
 		"attack": 95,
@@ -1343,6 +2142,13 @@
 		"types": [
 			"fairy"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "RKS System",
+				"hidden": false
+			}
+		],
 		"hp": 95,
 		"attack": 95,
 		"defense": 95,
@@ -1358,6 +2164,13 @@
 		"formName": "Dusk Form",
 		"types": [
 			"rock"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Tough Claws",
+				"hidden": false
+			}
 		],
 		"hp": 75,
 		"attack": 117,
@@ -1376,6 +2189,13 @@
 			"psychic",
 			"steel"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Prism Armor",
+				"hidden": false
+			}
+		],
 		"hp": 97,
 		"attack": 157,
 		"defense": 127,
@@ -1393,6 +2213,13 @@
 			"psychic",
 			"ghost"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Prism Armor",
+				"hidden": false
+			}
+		],
 		"hp": 97,
 		"attack": 113,
 		"defense": 109,
@@ -1409,6 +2236,23 @@
 		"types": [
 			"steel"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Pickup",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Tough Claws",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Unnerve",
+				"hidden": true
+			}
+		],
 		"hp": 50,
 		"attack": 65,
 		"defense": 55,
@@ -1424,6 +2268,23 @@
 		"formName": "Galarian Form",
 		"types": [
 			"psychic"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Run Away",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Pastel Veil",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Anticipation",
+				"hidden": true
+			}
 		],
 		"hp": 50,
 		"attack": 85,
@@ -1442,6 +2303,23 @@
 			"psychic",
 			"fairy"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Run Away",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Pastel Veil",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Anticipation",
+				"hidden": true
+			}
+		],
 		"hp": 65,
 		"attack": 100,
 		"defense": 70,
@@ -1457,6 +2335,23 @@
 		"formName": "Galarian Form",
 		"types": [
 			"psychic"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Gluttony",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Own Tempo",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Regenerator",
+				"hidden": true
+			}
 		],
 		"hp": 90,
 		"attack": 65,
@@ -1475,6 +2370,23 @@
 			"poison",
 			"psychic"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Quick Draw",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Own Tempo",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Regenerator",
+				"hidden": true
+			}
+		],
 		"hp": 95,
 		"attack": 100,
 		"defense": 95,
@@ -1490,6 +2402,18 @@
 		"formName": "Galarian Form",
 		"types": [
 			"fighting"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Steadfast",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Scrappy",
+				"hidden": true
+			}
 		],
 		"hp": 52,
 		"attack": 95,
@@ -1508,6 +2432,23 @@
 			"poison",
 			"fairy"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Levitate",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Neutralizing Gas",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Misty Surge",
+				"hidden": true
+			}
+		],
 		"hp": 65,
 		"attack": 90,
 		"defense": 120,
@@ -1524,6 +2465,23 @@
 		"types": [
 			"ice",
 			"psychic"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Vital Spirit",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Screen Cleaner",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Ice Body",
+				"hidden": true
+			}
 		],
 		"hp": 50,
 		"attack": 65,
@@ -1542,6 +2500,13 @@
 			"psychic",
 			"flying"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Competitive",
+				"hidden": false
+			}
+		],
 		"hp": 90,
 		"attack": 85,
 		"defense": 85,
@@ -1558,6 +2523,13 @@
 		"types": [
 			"fighting",
 			"flying"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Defiant",
+				"hidden": false
+			}
 		],
 		"hp": 90,
 		"attack": 125,
@@ -1576,6 +2548,13 @@
 			"dark",
 			"flying"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Berserk",
+				"hidden": false
+			}
+		],
 		"hp": 90,
 		"attack": 85,
 		"defense": 90,
@@ -1593,6 +2572,23 @@
 			"poison",
 			"psychic"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Curious Medicine",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Own Tempo",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Regenerator",
+				"hidden": true
+			}
+		],
 		"hp": 95,
 		"attack": 65,
 		"defense": 80,
@@ -1608,6 +2604,18 @@
 		"formName": "Galarian Form",
 		"types": [
 			"ghost"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Weak Armor",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Cursed Body",
+				"hidden": true
+			}
 		],
 		"hp": 60,
 		"attack": 55,
@@ -1626,6 +2634,23 @@
 			"dark",
 			"normal"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Pickup",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Gluttony",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Quick Feet",
+				"hidden": true
+			}
+		],
 		"hp": 38,
 		"attack": 30,
 		"defense": 41,
@@ -1643,6 +2668,23 @@
 			"dark",
 			"normal"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Pickup",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Gluttony",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Quick Feet",
+				"hidden": true
+			}
+		],
 		"hp": 78,
 		"attack": 70,
 		"defense": 61,
@@ -1659,6 +2701,18 @@
 		"types": [
 			"ice"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Hustle",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Inner Focus",
+				"hidden": true
+			}
+		],
 		"hp": 70,
 		"attack": 90,
 		"defense": 45,
@@ -1674,6 +2728,18 @@
 		"formName": "Galarian Form",
 		"types": [
 			"ice"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Gorilla Tactics",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Zen Mode",
+				"hidden": true
+			}
 		],
 		"hp": 105,
 		"attack": 140,
@@ -1692,6 +2758,13 @@
 			"ground",
 			"ghost"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Wandering Spirit",
+				"hidden": false
+			}
+		],
 		"hp": 38,
 		"attack": 55,
 		"defense": 85,
@@ -1708,6 +2781,13 @@
 		"types": [
 			"ground",
 			"steel"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Mimicry",
+				"hidden": false
+			}
 		],
 		"hp": 109,
 		"attack": 81,
@@ -1726,6 +2806,23 @@
 			"psychic",
 			"normal"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Own Tempo",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Synchronize",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Psychic Surge",
+				"hidden": true
+			}
+		],
 		"hp": 70,
 		"attack": 55,
 		"defense": 65,
@@ -1742,6 +2839,13 @@
 		"types": [
 			"fighting",
 			"water"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Unseen Fist",
+				"hidden": false
+			}
 		],
 		"hp": 100,
 		"attack": 130,
@@ -1760,6 +2864,13 @@
 			"psychic",
 			"ice"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "As One",
+				"hidden": false
+			}
+		],
 		"hp": 100,
 		"attack": 165,
 		"defense": 150,
@@ -1776,6 +2887,13 @@
 		"types": [
 			"psychic",
 			"ghost"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "As One",
+				"hidden": false
+			}
 		],
 		"hp": 100,
 		"attack": 85,
@@ -1794,6 +2912,30 @@
 			"fire",
 			"rock"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Intimidate",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Flash Fire",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Justified",
+				"hidden": true,
+				"maxGeneration": 8
+			},
+			{
+				"slot": 3,
+				"name": "Rock Head",
+				"hidden": true,
+				"minGeneration": 9
+			}
+		],
 		"hp": 60,
 		"attack": 75,
 		"defense": 45,
@@ -1810,6 +2952,30 @@
 		"types": [
 			"fire",
 			"rock"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Intimidate",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Flash Fire",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Justified",
+				"hidden": true,
+				"maxGeneration": 8
+			},
+			{
+				"slot": 3,
+				"name": "Rock Head",
+				"hidden": true,
+				"minGeneration": 9
+			}
 		],
 		"hp": 95,
 		"attack": 115,
@@ -1828,6 +2994,23 @@
 			"electric",
 			"grass"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Soundproof",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Static",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Aftermath",
+				"hidden": true
+			}
+		],
 		"hp": 40,
 		"attack": 30,
 		"defense": 50,
@@ -1844,6 +3027,23 @@
 		"types": [
 			"electric",
 			"grass"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Soundproof",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Static",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Aftermath",
+				"hidden": true
+			}
 		],
 		"hp": 60,
 		"attack": 50,
@@ -1862,6 +3062,25 @@
 			"fire",
 			"ghost"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Blaze",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Flash Fire",
+				"hidden": true,
+				"maxGeneration": 8
+			},
+			{
+				"slot": 3,
+				"name": "Frisk",
+				"hidden": true,
+				"minGeneration": 9
+			}
+		],
 		"hp": 73,
 		"attack": 84,
 		"defense": 78,
@@ -1878,6 +3097,23 @@
 		"types": [
 			"dark",
 			"poison"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Poison Point",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Swift Swim",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Intimidate",
+				"hidden": true
+			}
 		],
 		"hp": 65,
 		"attack": 95,
@@ -1896,6 +3132,30 @@
 			"fighting",
 			"poison"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Inner Focus",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Keen Eye",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Poison Touch",
+				"hidden": true,
+				"maxGeneration": 8
+			},
+			{
+				"slot": 3,
+				"name": "Pickpocket",
+				"hidden": true,
+				"minGeneration": 9
+			}
+		],
 		"hp": 55,
 		"attack": 95,
 		"defense": 55,
@@ -1912,6 +3172,25 @@
 		"types": [
 			"water",
 			"dark"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Torrent",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Shell Armor",
+				"hidden": true,
+				"maxGeneration": 8
+			},
+			{
+				"slot": 3,
+				"name": "Sharpness",
+				"hidden": true,
+				"minGeneration": 9
+			}
 		],
 		"hp": 90,
 		"attack": 108,
@@ -1930,6 +3209,23 @@
 			"grass",
 			"fighting"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Chlorophyll",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Hustle",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Leaf Guard",
+				"hidden": true
+			}
+		],
 		"hp": 70,
 		"attack": 105,
 		"defense": 75,
@@ -1946,6 +3242,13 @@
 		"types": [
 			"normal",
 			"ghost"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Illusion",
+				"hidden": false
+			}
 		],
 		"hp": 35,
 		"attack": 60,
@@ -1964,6 +3267,13 @@
 			"normal",
 			"ghost"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Illusion",
+				"hidden": false
+			}
+		],
 		"hp": 55,
 		"attack": 100,
 		"defense": 60,
@@ -1980,6 +3290,30 @@
 		"types": [
 			"psychic",
 			"flying"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Keen Eye",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Sheer Force",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Defiant",
+				"hidden": true,
+				"maxGeneration": 8
+			},
+			{
+				"slot": 3,
+				"name": "Tinted Lens",
+				"hidden": true,
+				"minGeneration": 9
+			}
 		],
 		"hp": 110,
 		"attack": 83,
@@ -1998,6 +3332,30 @@
 			"steel",
 			"dragon"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Sap Sipper",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Shell Armor",
+				"hidden": false,
+				"maxGeneration": 8
+			},
+			{
+				"slot": 2,
+				"name": "Shell Armor",
+				"hidden": false,
+				"minGeneration": 9
+			},
+			{
+				"slot": 3,
+				"name": "Gooey",
+				"hidden": true
+			}
+		],
 		"hp": 58,
 		"attack": 75,
 		"defense": 83,
@@ -2014,6 +3372,30 @@
 		"types": [
 			"steel",
 			"dragon"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Sap Sipper",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Shell Armor",
+				"hidden": false,
+				"maxGeneration": 8
+			},
+			{
+				"slot": 2,
+				"name": "Shell Armor",
+				"hidden": false,
+				"minGeneration": 9
+			},
+			{
+				"slot": 3,
+				"name": "Gooey",
+				"hidden": true
+			}
 		],
 		"hp": 80,
 		"attack": 100,
@@ -2032,6 +3414,23 @@
 			"ice",
 			"rock"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Strong Jaw",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Ice Body",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Sturdy",
+				"hidden": true
+			}
+		],
 		"hp": 95,
 		"attack": 127,
 		"defense": 184,
@@ -2048,6 +3447,25 @@
 		"types": [
 			"grass",
 			"fighting"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Overgrow",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Long Reach",
+				"hidden": true,
+				"maxGeneration": 8
+			},
+			{
+				"slot": 3,
+				"name": "Scrappy",
+				"hidden": true,
+				"minGeneration": 9
+			}
 		],
 		"hp": 88,
 		"attack": 112,
@@ -2066,6 +3484,18 @@
 			"steel",
 			"dragon"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Pressure",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Telepathy",
+				"hidden": true
+			}
+		],
 		"hp": 100,
 		"attack": 100,
 		"defense": 120,
@@ -2082,6 +3512,18 @@
 		"types": [
 			"water",
 			"dragon"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Pressure",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Telepathy",
+				"hidden": true
+			}
 		],
 		"hp": 90,
 		"attack": 100,
@@ -2100,6 +3542,30 @@
 			"water",
 			"ghost"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Rattled",
+				"hidden": false,
+				"maxGeneration": 8
+			},
+			{
+				"slot": 1,
+				"name": "Swift Swim",
+				"hidden": false,
+				"minGeneration": 9
+			},
+			{
+				"slot": 2,
+				"name": "Adaptability",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Mold Breaker",
+				"hidden": true
+			}
+		],
 		"hp": 120,
 		"attack": 92,
 		"defense": 65,
@@ -2117,6 +3583,13 @@
 			"fairy",
 			"flying"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Overcoat",
+				"hidden": false
+			}
+		],
 		"hp": 74,
 		"attack": 115,
 		"defense": 110,
@@ -2132,6 +3605,23 @@
 		"formName": "Paldean Form (Combat Breed)",
 		"types": [
 			"fighting"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Intimidate",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Anger Point",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Cud Chew",
+				"hidden": true
+			}
 		],
 		"hp": 75,
 		"attack": 110,
@@ -2150,6 +3640,23 @@
 			"fighting",
 			"fire"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Intimidate",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Anger Point",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Cud Chew",
+				"hidden": true
+			}
+		],
 		"hp": 75,
 		"attack": 110,
 		"defense": 105,
@@ -2166,6 +3673,23 @@
 		"types": [
 			"fighting",
 			"water"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Intimidate",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Anger Point",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Cud Chew",
+				"hidden": true
+			}
 		],
 		"hp": 75,
 		"attack": 110,
@@ -2184,6 +3708,23 @@
 			"poison",
 			"ground"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Poison Point",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Water Absorb",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Unaware",
+				"hidden": true
+			}
+		],
 		"hp": 55,
 		"attack": 45,
 		"defense": 45,
@@ -2200,6 +3741,23 @@
 		"types": [
 			"normal"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Aroma Veil",
+				"hidden": false
+			},
+			{
+				"slot": 2,
+				"name": "Gluttony",
+				"hidden": false
+			},
+			{
+				"slot": 3,
+				"name": "Thick Fat",
+				"hidden": true
+			}
+		],
 		"hp": 115,
 		"attack": 90,
 		"defense": 70,
@@ -2215,6 +3773,13 @@
 		"formName": "Roaming Form",
 		"types": [
 			"ghost"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Run Away",
+				"hidden": false
+			}
 		],
 		"hp": 45,
 		"attack": 30,
@@ -2233,6 +3798,13 @@
 			"ground",
 			"normal"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Mind’s Eye",
+				"hidden": false
+			}
+		],
 		"hp": 113,
 		"attack": 70,
 		"defense": 120,
@@ -2249,6 +3821,13 @@
 		"types": [
 			"grass",
 			"water"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Water Absorb",
+				"hidden": false
+			}
 		],
 		"hp": 80,
 		"attack": 120,
@@ -2267,6 +3846,13 @@
 			"grass",
 			"fire"
 		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Mold Breaker",
+				"hidden": false
+			}
+		],
 		"hp": 80,
 		"attack": 120,
 		"defense": 84,
@@ -2283,6 +3869,13 @@
 		"types": [
 			"grass",
 			"rock"
+		],
+		"abilities": [
+			{
+				"slot": 1,
+				"name": "Sturdy",
+				"hidden": false
+			}
 		],
 		"hp": 80,
 		"attack": 120,

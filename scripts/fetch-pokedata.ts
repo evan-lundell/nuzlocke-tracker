@@ -1,5 +1,5 @@
 /**
- * Pulls games, species (with base stats and evolution methods), their
+ * Pulls games, species (with base stats, abilities and evolution methods), their
  * alternate forms, sprites and
  * per-game locations from PokeAPI and writes
  * them to data/pokedata/*.json and public/sprites/. Run by hand when the data
@@ -13,7 +13,7 @@ import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import type { EvolutionMethod } from "../src/db/schema";
+import type { EvolutionMethod, SpeciesAbility } from "../src/db/schema";
 
 const API = "https://pokeapi.co/api/v2";
 const SPRITE_URL = (id: number) =>
@@ -66,7 +66,18 @@ const DLC_GROUP_TO_BASE: Record<string, string> = {
 type NamedRef = { name: string; url: string };
 type LocalizedName = { name: string; language: NamedRef };
 
-async function getJson<T>(url: string): Promise<T> {
+// Shared between concurrent callers, so none reads a half-written cache file
+const inFlight = new Map<string, Promise<unknown>>();
+
+function getJson<T>(url: string): Promise<T> {
+	const pending = inFlight.get(url);
+	if (pending) return pending as Promise<T>;
+	const request = loadJson<T>(url).finally(() => inFlight.delete(url));
+	inFlight.set(url, request);
+	return request;
+}
+
+async function loadJson<T>(url: string): Promise<T> {
 	const key = createHash("sha1").update(url).digest("hex");
 	const file = path.join(CACHE_DIR, `${key}.json`);
 	if (existsSync(file)) return JSON.parse(await readFile(file, "utf8"));
@@ -197,9 +208,19 @@ type Stats = Record<
 	number
 >;
 
+type AbilitySlot = {
+	slot: number;
+	is_hidden: boolean;
+	// null in past_abilities when the slot was empty back then
+	ability: NamedRef | null;
+};
+
 type PokemonJson = {
 	id: number;
 	name: string;
+	abilities: AbilitySlot[];
+	// what differed up to and including a generation; only the changed slots
+	past_abilities?: { generation: NamedRef; abilities: AbilitySlot[] }[];
 	types: { slot: number; type: NamedRef }[];
 	stats: { base_stat: number; stat: NamedRef }[];
 	forms: NamedRef[];
@@ -227,6 +248,7 @@ export type FormJson = {
 	// "Heat", "Alolan Form"
 	formName: string;
 	types: string[];
+	abilities: SpeciesAbility[];
 	sprite: string | null;
 } & Stats;
 
@@ -241,6 +263,44 @@ const toStats = (pokemon: PokemonJson) =>
 
 const toTypes = (types: { slot: number; type: NamedRef }[]) =>
 	[...types].sort((a, b) => a.slot - b.slot).map((t) => t.type.name);
+
+/** Each ability slot, split by generation where PokeAPI says it changed. */
+async function toAbilities(pokemon: PokemonJson): Promise<SpeciesAbility[]> {
+	const past = (pokemon.past_abilities ?? [])
+		.map((p) => ({
+			generation: idFromUrl(p.generation.url),
+			abilities: p.abilities,
+		}))
+		.sort((a, b) => a.generation - b.generation);
+	const slots = new Set(
+		[...pokemon.abilities, ...past.flatMap((p) => p.abilities)].map(
+			(a) => a.slot,
+		),
+	);
+	const result: SpeciesAbility[] = [];
+	for (const slot of [...slots].sort((a, b) => a - b)) {
+		let minGeneration: number | undefined;
+		const add = async (a: AbilitySlot | undefined, maxGeneration?: number) => {
+			if (!a?.ability) return;
+			const data = await getJson<{ names: LocalizedName[] }>(a.ability.url);
+			result.push({
+				slot,
+				name: englishName(data.names, a.ability.name),
+				hidden: a.is_hidden,
+				...(minGeneration && { minGeneration }),
+				...(maxGeneration && { maxGeneration }),
+			});
+		};
+		for (const p of past) {
+			const was = p.abilities.find((a) => a.slot === slot);
+			if (!was) continue;
+			await add(was, p.generation);
+			minGeneration = p.generation + 1;
+		}
+		await add(pokemon.abilities.find((a) => a.slot === slot));
+	}
+	return result;
+}
 
 /**
  * A species' alternate forms that differ in types or base stats: regional
@@ -261,6 +321,7 @@ async function fetchForms(
 	for (const v of ordered) {
 		const pokemon = await getJson<PokemonJson>(v.pokemon.url);
 		const stats = toStats(pokemon);
+		const abilities = await toAbilities(pokemon);
 		for (const ref of pokemon.forms) {
 			const form = await getJson<PokemonFormJson>(ref.url);
 			const types = toTypes(form.types.length ? form.types : pokemon.types);
@@ -290,6 +351,7 @@ async function fetchForms(
 				name: englishName(form.names, `${speciesName} (${formName})`),
 				formName,
 				types,
+				abilities,
 				sprite: form.sprites.front_default,
 				...stats,
 			});
@@ -410,6 +472,7 @@ async function fetchSpecies() {
 					: null,
 				chainUrl: data.evolution_chain?.url ?? null,
 				forms: await fetchForms(data.id, name, data.varieties),
+				abilities: await toAbilities(pokemon),
 				...toStats(pokemon),
 			};
 		},

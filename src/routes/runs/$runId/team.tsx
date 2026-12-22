@@ -23,8 +23,16 @@ import {
 } from "#/components/ui/dialog";
 import { Input } from "#/components/ui/input";
 import { Label } from "#/components/ui/label";
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from "#/components/ui/select";
 import type { PokemonState } from "#/db/schema";
 import { formatEvolutionMethod } from "#/lib/evolution-methods";
+import { NATURES, natureEffect } from "#/lib/natures";
 import { useAction } from "#/lib/use-action";
 import { cn } from "#/lib/utils";
 import {
@@ -32,6 +40,7 @@ import {
 	getCaughtFn,
 	setPokemonFormFn,
 	setPokemonStateFn,
+	setPokemonTraitsFn,
 } from "#/server/encounters.functions";
 
 export const Route = createFileRoute("/runs/$runId/team")({
@@ -62,7 +71,9 @@ function TeamPage() {
 	const [dying, setDying] = useState<Mon | null>(null);
 	const [evolvingMon, setEvolvingMon] = useState<Mon | null>(null);
 	const [formMon, setFormMon] = useState<Mon | null>(null);
-	const [infoMon, setInfoMon] = useState<Mon | null>(null);
+	// By id, so the dialog shows edits made in it
+	const [infoId, setInfoId] = useState<number | null>(null);
+	const infoMon = caught.find((m) => m.id === infoId) ?? null;
 
 	const move = (mon: Mon, state: PokemonState) => {
 		if (state === "dead") {
@@ -104,7 +115,7 @@ function TeamPage() {
 										onMove={(state) => move(mon, state)}
 										onEvolve={() => setEvolvingMon(mon)}
 										onChangeForm={() => setFormMon(mon)}
-										onInfo={() => setInfoMon(mon)}
+										onInfo={() => setInfoId(mon.id)}
 									/>
 								))
 							)}
@@ -113,7 +124,7 @@ function TeamPage() {
 				})}
 			</div>
 
-			<InfoDialog mon={infoMon} onClose={() => setInfoMon(null)} />
+			<InfoDialog mon={infoMon} onClose={() => setInfoId(null)} />
 
 			<EvolveDialog
 				key={evolvingMon?.id}
@@ -174,6 +185,7 @@ function MonCard({
 	onInfo: () => void;
 }) {
 	const title = mon.nickname || mon.speciesName || "Unknown";
+	const traits = [mon.nature, mon.ability].filter(Boolean).join(" · ");
 
 	return (
 		<div className="rounded-lg border p-2">
@@ -190,6 +202,11 @@ function MonCard({
 						{mon.nickname && mon.speciesName ? `${mon.speciesName} · ` : ""}
 						{mon.locationName}
 					</div>
+					{traits && (
+						<div className="truncate text-xs text-muted-foreground">
+							{traits}
+						</div>
+					)}
 				</div>
 				<div className="flex gap-1">
 					{mon.types?.map((t) => (
@@ -441,6 +458,80 @@ function EvolutionHint({
 	);
 }
 
+// Radix selects can't have an empty value
+const NOT_SET = "none";
+
+function TraitsSection({ mon }: { mon: Mon }) {
+	const [setTraits, pending] = useAction(useServerFn(setPokemonTraitsFn));
+	if (!mon.hasNature && mon.abilities.length === 0) return null;
+
+	return (
+		<section className="grid grid-cols-2 gap-2">
+			{mon.hasNature && (
+				<div className="space-y-1">
+					<Label htmlFor="nature">Nature</Label>
+					<Select
+						value={mon.nature ?? NOT_SET}
+						disabled={pending}
+						onValueChange={(v) =>
+							setTraits({
+								data: { encounterId: mon.id, nature: v === NOT_SET ? null : v },
+							})
+						}
+					>
+						<SelectTrigger id="nature" className="w-full">
+							<SelectValue />
+						</SelectTrigger>
+						<SelectContent>
+							<SelectItem value={NOT_SET}>Not set</SelectItem>
+							{NATURES.map((n) => (
+								<SelectItem key={n.name} value={n.name}>
+									{n.name}{" "}
+									<span className="text-muted-foreground">
+										{natureEffect(n)}
+									</span>
+								</SelectItem>
+							))}
+						</SelectContent>
+					</Select>
+				</div>
+			)}
+			{mon.abilities.length > 0 && (
+				<div className="space-y-1">
+					<Label htmlFor="ability">Ability</Label>
+					<Select
+						value={mon.abilitySlot?.toString() ?? NOT_SET}
+						disabled={pending}
+						onValueChange={(v) =>
+							setTraits({
+								data: {
+									encounterId: mon.id,
+									abilitySlot: v === NOT_SET ? null : Number(v),
+								},
+							})
+						}
+					>
+						<SelectTrigger id="ability" className="w-full">
+							<SelectValue />
+						</SelectTrigger>
+						<SelectContent>
+							<SelectItem value={NOT_SET}>Not set</SelectItem>
+							{mon.abilities.map((a) => (
+								<SelectItem key={a.slot} value={a.slot.toString()}>
+									{a.name}
+									{a.hidden && (
+										<span className="text-muted-foreground"> Hidden</span>
+									)}
+								</SelectItem>
+							))}
+						</SelectContent>
+					</Select>
+				</div>
+			)}
+		</section>
+	);
+}
+
 function InfoDialog({
 	mon: openMon,
 	onClose,
@@ -485,6 +576,8 @@ function InfoDialog({
 						</span>
 					</DialogTitle>
 				</DialogHeader>
+
+				{mon && <TraitsSection mon={mon} />}
 
 				<section className="space-y-1">
 					<h3 className="text-sm font-medium">Base stats</h3>

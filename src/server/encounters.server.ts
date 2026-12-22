@@ -12,8 +12,10 @@ import {
 	species,
 	speciesForms,
 } from "#/db/schema";
+import { abilitiesForGame, abilityInSlot } from "#/lib/abilities";
 import { methodsForGame } from "#/lib/evolution-methods";
 import { CHANGEABLE_FORM_SPECIES, formSuffix } from "#/lib/forms";
+import { hasNatures, NATURES } from "#/lib/natures";
 import { getRun } from "./runs.server";
 
 export const PARTY_SIZE = 6;
@@ -85,6 +87,23 @@ function requireRunLocation(
 			`${kind === "battle" ? "Battle" : "Location"} is not part of this run`,
 		);
 	}
+}
+
+/** The game a run is played in. */
+function requireRunGame(db: Db, runId: number) {
+	const game = db
+		.select({
+			generation: games.generation,
+			versionGroup: games.versionGroup,
+			versionGroupOrder: games.versionGroupOrder,
+			regions: games.regions,
+		})
+		.from(runs)
+		.innerJoin(games, eq(games.id, runs.gameId))
+		.where(eq(runs.id, runId))
+		.get();
+	if (!game) throw new Error("Run not found");
+	return game;
 }
 
 export function listRunLocations(db: Db, runId: number) {
@@ -162,6 +181,7 @@ function formsBySpecies(db: Db, speciesIds: number[]) {
 }
 
 export function listCaught(db: Db, runId: number) {
+	const game = requireRunGame(db, runId);
 	const rows = db
 		.select({
 			id: encounters.id,
@@ -171,6 +191,10 @@ export function listCaught(db: Db, runId: number) {
 			speciesName: species.name,
 			speciesSlug: species.slug,
 			types: species.types,
+			speciesAbilities: species.abilities,
+			formAbilities: speciesForms.abilities,
+			abilitySlot: encounters.abilitySlot,
+			nature: encounters.nature,
 			hp: species.hp,
 			attack: species.attack,
 			defense: species.defense,
@@ -210,25 +234,17 @@ export function listCaught(db: Db, runId: number) {
 				.orderBy(species.id)
 				.all()
 		: [];
-	// Which game's evolution methods to show
-	const game = evolutions.length
-		? db
-				.select({
-					versionGroup: games.versionGroup,
-					versionGroupOrder: games.versionGroupOrder,
-					regions: games.regions,
-				})
-				.from(runs)
-				.innerJoin(games, eq(games.id, runs.gameId))
-				.where(eq(runs.id, runId))
-				.get()
-		: undefined;
 	const forms = formsBySpecies(db, [
 		...speciesIds,
 		...evolutions.map((e) => e.id),
 	]);
 
-	return rows.map(({ formSlug, ...c }) => {
+	return rows.map(({ formSlug, speciesAbilities, formAbilities, ...c }) => {
+		const abilities = abilitiesForGame(
+			formAbilities ?? speciesAbilities ?? [],
+			game,
+		);
+		const ability = abilityInSlot(abilities, c.abilitySlot);
 		const form = forms.get(c.speciesId ?? -1)?.find((f) => f.id === c.formId);
 		const suffix = formSuffix(c.speciesSlug ?? "", formSlug);
 		const changeable = CHANGEABLE_FORM_SPECIES.has(c.speciesSlug ?? "");
@@ -245,6 +261,11 @@ export function listCaught(db: Db, runId: number) {
 				specialDefense: form.specialDefense,
 				speed: form.speed,
 			}),
+			// what it can have in this game; empty when the game has no abilities
+			abilities,
+			ability: ability?.name ?? null,
+			abilitySlot: ability?.slot ?? null,
+			hasNature: hasNatures(game.generation),
 			// forms it can switch between outside battle, default first; empty
 			// when its form is fixed
 			forms:
@@ -263,9 +284,7 @@ export function listCaught(db: Db, runId: number) {
 				.filter((e) => e.evolvesFromId === c.speciesId)
 				.flatMap(({ evolvesFromId: _, evolutionMethods, slug, ...e }) => {
 					// methods is empty when this game has no way to evolve it
-					const how = game
-						? methodsForGame(evolutionMethods, game)
-						: { methods: [], varies: false };
+					const how = methodsForGame(evolutionMethods, game);
 					// a changeable form (Silvally's) is picked after evolving
 					const targetForms = CHANGEABLE_FORM_SPECIES.has(slug)
 						? []
@@ -294,6 +313,7 @@ export function listCaught(db: Db, runId: number) {
 export function exportEncounters(db: Db, runId: number) {
 	const run = getRun(db, runId);
 	if (!run) throw new Error("Run not found");
+	const game = requireRunGame(db, runId);
 	const rows = db
 		.select({
 			locationName: locations.name,
@@ -302,6 +322,10 @@ export function exportEncounters(db: Db, runId: number) {
 			types: species.types,
 			formName: speciesForms.name,
 			formTypes: speciesForms.types,
+			speciesAbilities: species.abilities,
+			formAbilities: speciesForms.abilities,
+			abilitySlot: encounters.abilitySlot,
+			nature: encounters.nature,
 			nickname: encounters.nickname,
 			outcome: encounters.outcome,
 			state: encounters.state,
@@ -320,11 +344,25 @@ export function exportEncounters(db: Db, runId: number) {
 	return {
 		run: { name: run.name, game: run.gameName, status: run.status },
 		encounters: rows.map(
-			({ locationName, sortOrder: _, formName, formTypes, ...row }) => ({
+			({
+				locationName,
+				sortOrder: _,
+				formName,
+				formTypes,
+				speciesAbilities,
+				formAbilities,
+				abilitySlot,
+				...row
+			}) => ({
 				location: locationName,
 				...row,
 				speciesName: formName ?? row.speciesName,
 				types: formTypes ?? row.types,
+				ability:
+					abilityInSlot(
+						abilitiesForGame(formAbilities ?? speciesAbilities ?? [], game),
+						abilitySlot,
+					)?.name ?? null,
 			}),
 		),
 		battles: listRunLocations(db, runId)
@@ -380,7 +418,11 @@ export function saveEncounter(
 		? speciesTypes(db, input.speciesId, formId)
 		: undefined;
 	const existing = db
-		.select({ state: encounters.state })
+		.select({
+			state: encounters.state,
+			speciesId: encounters.speciesId,
+			formId: encounters.formId,
+		})
 		.from(encounters)
 		.where(
 			and(
@@ -398,6 +440,15 @@ export function saveEncounter(
 		ruleType: resolveRuleType(state, types ?? [], input.ruleType ?? null),
 		state,
 		causeOfDeath: state === "dead" ? undefined : "",
+		// Set from the Team tab, so leave them alone (undefined) unless they no
+		// longer apply: another species or form has its own abilities
+		nature: state ? undefined : null,
+		abilitySlot:
+			state &&
+			existing?.speciesId === input.speciesId &&
+			existing.formId === formId
+				? undefined
+				: null,
 	};
 	db.insert(encounters)
 		.values(values)
@@ -630,4 +681,60 @@ export function setPokemonForm(
 		.run();
 	// useAction reads undefined as failure
 	return { formId: input.formId };
+}
+
+/**
+ * Records a caught Pokémon's ability (by slot) and/or nature. Fields left out
+ * are unchanged; null clears one.
+ */
+export function setPokemonTraits(
+	db: Db,
+	input: {
+		encounterId: number;
+		abilitySlot?: number | null;
+		nature?: string | null;
+	},
+) {
+	const enc = db
+		.select({
+			runId: encounters.runId,
+			outcome: encounters.outcome,
+			speciesAbilities: species.abilities,
+			formAbilities: speciesForms.abilities,
+		})
+		.from(encounters)
+		.leftJoin(species, eq(species.id, encounters.speciesId))
+		.leftJoin(speciesForms, eq(speciesForms.id, encounters.formId))
+		.where(eq(encounters.id, input.encounterId))
+		.get();
+	if (!enc) throw new Error("Encounter not found");
+	if (enc.outcome !== "caught") {
+		throw new Error("Only caught Pokémon have an ability and nature");
+	}
+	const { abilitySlot, nature } = input;
+	const game = requireRunGame(db, enc.runId);
+	if (
+		abilitySlot != null &&
+		!abilitiesForGame(
+			enc.formAbilities ?? enc.speciesAbilities ?? [],
+			game,
+		).some((a) => a.slot === abilitySlot)
+	) {
+		throw new Error("This Pokémon can't have that ability in this game");
+	}
+	if (nature != null) {
+		if (!hasNatures(game.generation)) {
+			throw new Error("This game doesn't have natures");
+		}
+		if (!NATURES.some((n) => n.name === nature)) {
+			throw new Error("Unknown nature");
+		}
+	}
+
+	if (abilitySlot !== undefined || nature !== undefined) {
+		db.update(encounters)
+			.set({ abilitySlot, nature })
+			.where(eq(encounters.id, input.encounterId))
+			.run();
+	}
 }

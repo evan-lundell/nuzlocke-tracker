@@ -14,6 +14,7 @@ import {
 	setBattleCompleted,
 	setPokemonForm,
 	setPokemonState,
+	setPokemonTraits,
 } from "./encounters.server";
 
 const id = z.number().int();
@@ -95,3 +96,13 @@ export const setPokemonFormFn = createServerFn({ method: "POST" })
 		}),
 	)
 	.handler(({ data }) => setPokemonForm(getDb(), data));
+
+export const setPokemonTraitsFn = createServerFn({ method: "POST" })
+	.validator(
+		z.object({
+			encounterId: id,
+			abilitySlot: id.nullable().optional(),
+			nature: z.string().nullable().optional(),
+		}),
+	)
+	.handler(({ data }) => setPokemonTraits(getDb(), data));

@@ -27,7 +27,17 @@ export const fixture = {
 	],
 	species: [
 		{ id: 1, slug: "bulbasaur", name: "Bulbasaur", types: ["grass", "poison"] },
-		{ id: 16, slug: "pidgey", name: "Pidgey", types: ["normal", "flying"] },
+		{
+			id: 16,
+			slug: "pidgey",
+			name: "Pidgey",
+			types: ["normal", "flying"],
+			abilities: [
+				{ slot: 1, name: "Keen Eye", hidden: false },
+				{ slot: 2, name: "Tangled Feet", hidden: false, minGeneration: 4 },
+				{ slot: 3, name: "Big Pecks", hidden: true, minGeneration: 5 },
+			],
+		},
 		{
 			id: 17,
 			slug: "pidgeotto",
@@ -35,12 +45,25 @@ export const fixture = {
 			types: ["normal", "flying"],
 			evolvesFromId: 16,
 		},
-		{ id: 19, slug: "rattata", name: "Rattata", types: ["normal"] },
+		{
+			id: 19,
+			slug: "rattata",
+			name: "Rattata",
+			types: ["normal"],
+			abilities: [
+				{ slot: 1, name: "Run Away", hidden: false },
+				{ slot: 2, name: "Guts", hidden: false },
+			],
+		},
 		{
 			id: 20,
 			slug: "raticate",
 			name: "Raticate",
 			types: ["normal"],
+			abilities: [
+				{ slot: 1, name: "Intimidate", hidden: false },
+				{ slot: 2, name: "Hustle", hidden: false },
+			],
 			evolvesFromId: 19,
 		},
 		{ id: 129, slug: "magikarp", name: "Magikarp", types: ["water"] },
@@ -139,6 +162,7 @@ export const fixture = {
 			name: "Alolan Rattata",
 			formName: "Alolan Form",
 			types: ["dark", "normal"],
+			abilities: [{ slot: 1, name: "Gluttony", hidden: false }],
 		},
 		{
 			id: 10194,
