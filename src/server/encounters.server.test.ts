@@ -20,6 +20,7 @@ import {
 	setPokemonState,
 	setPokemonTraits,
 } from "./encounters.server";
+import { listAbilities } from "./refdata.server";
 import { createRun, deleteRun, listRuns } from "./runs.server";
 
 const FIRERED = 10;
@@ -529,13 +530,12 @@ describe("setPokemonTraits", () => {
 		const { db, runId, save, mon } = catchRattata();
 		expect(mon()).toMatchObject({ ability: null, nature: null });
 		const encounterId = mon().id;
-		setPokemonTraits(db, { encounterId, abilitySlot: 2 });
+		setPokemonTraits(db, { encounterId, ability: { slot: 2 } });
 		setPokemonTraits(db, { encounterId, nature: "Jolly" });
 		save({ nickname: "Rat" });
 		expect(mon()).toMatchObject({
 			nickname: "Rat",
 			ability: "Guts",
-			abilitySlot: 2,
 			nature: "Jolly",
 		});
 		expect(exportEncounters(db, runId).encounters[0]).toMatchObject({
@@ -543,21 +543,25 @@ describe("setPokemonTraits", () => {
 			nature: "Jolly",
 		});
 
-		setPokemonTraits(db, { encounterId, abilitySlot: null });
+		setPokemonTraits(db, { encounterId, ability: null });
 		expect(mon()).toMatchObject({ ability: null, nature: "Jolly" });
 	});
 
 	it("carries the ability slot through evolution", () => {
 		const { db, mon } = catchRattata();
 		const encounterId = mon().id;
-		setPokemonTraits(db, { encounterId, abilitySlot: 2, nature: "Jolly" });
+		setPokemonTraits(db, {
+			encounterId,
+			ability: { slot: 2 },
+			nature: "Jolly",
+		});
 		evolvePokemon(db, { encounterId, speciesId: 20, ruleType: null });
 		expect(mon()).toMatchObject({ ability: "Hustle", nature: "Jolly" });
 	});
 
 	it("clears what no longer applies when the encounter changes", () => {
 		const { db, save, mon } = catchRattata();
-		const traits = { abilitySlot: 2, nature: "Jolly" };
+		const traits = { ability: { slot: 2 }, nature: "Jolly" };
 		setPokemonTraits(db, { encounterId: mon().id, ...traits });
 		save({ formId: 10193 });
 		expect(mon()).toMatchObject({ ability: null, nature: "Jolly" });
@@ -567,6 +571,39 @@ describe("setPokemonTraits", () => {
 		save({ outcome: "failed" });
 		save();
 		expect(mon()).toMatchObject({ ability: null, nature: null });
+	});
+
+	it("records any ability, keeping it through evolution", () => {
+		const { db, runId, save, mon } = catchRattata();
+		const encounterId = mon().id;
+		const wonderGuard = { ability: { name: "Wonder Guard" } };
+		setPokemonTraits(db, { encounterId, ability: { slot: 2 } });
+		setPokemonTraits(db, { encounterId, ...wonderGuard });
+		setPokemonTraits(db, { encounterId, nature: "Jolly" });
+		save({ nickname: "Rat" });
+		evolvePokemon(db, { encounterId, speciesId: 20, ruleType: null });
+		expect(mon()).toMatchObject({ ability: "Wonder Guard", nature: "Jolly" });
+		expect(exportEncounters(db, runId).encounters[0].ability).toBe(
+			"Wonder Guard",
+		);
+
+		// a normal ability replaces it, and clearing leaves neither behind
+		setPokemonTraits(db, { encounterId, ability: { slot: 1 } });
+		expect(mon().ability).toBe("Intimidate");
+		setPokemonTraits(db, { encounterId, ...wonderGuard });
+		setPokemonTraits(db, { encounterId, ability: null });
+		expect(mon().ability).toBeNull();
+
+		setPokemonTraits(db, { encounterId, ...wonderGuard });
+		save({ speciesId: 16 });
+		expect(mon().ability).toBeNull();
+		expect(() =>
+			setPokemonTraits(db, { encounterId, ability: { name: "Nope" } }),
+		).toThrow("Unknown ability");
+	});
+
+	it("lists each ability name once", () => {
+		expect(listAbilities(testDb())).toEqual(["As One", "Guts", "Wonder Guard"]);
 	});
 
 	it("uses the form's abilities", () => {
@@ -580,9 +617,9 @@ describe("setPokemonTraits", () => {
 		save({ speciesId: 16 });
 		const encounterId = mon().id;
 		// Tangled Feet arrived in gen 4; FireRed is gen 3
-		expect(() => setPokemonTraits(db, { encounterId, abilitySlot: 2 })).toThrow(
-			/ability/,
-		);
+		expect(() =>
+			setPokemonTraits(db, { encounterId, ability: { slot: 2 } }),
+		).toThrow(/ability/);
 		expect(() =>
 			setPokemonTraits(db, { encounterId, nature: "Grumpy" }),
 		).toThrow("Unknown nature");

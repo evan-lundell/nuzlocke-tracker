@@ -1,9 +1,19 @@
 import { asc } from "drizzle-orm";
 import type { Db } from "#/db/client.server";
-import { games, species, speciesForms } from "#/db/schema";
+import { abilities, games, species, speciesForms } from "#/db/schema";
 
 export function listGames(db: Db) {
 	return db.select().from(games).orderBy(asc(games.id)).all();
+}
+
+/** Every ability's name, alphabetically (a few share a name, e.g. As One). */
+export function listAbilities(db: Db) {
+	return db
+		.selectDistinct({ name: abilities.name })
+		.from(abilities)
+		.orderBy(asc(abilities.name))
+		.all()
+		.map((a) => a.name);
 }
 
 /** Every species, each with its alternate forms (empty for most). */

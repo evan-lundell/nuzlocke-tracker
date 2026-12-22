@@ -13,18 +13,23 @@ const NO_ABILITY_GAMES = new Set([
 
 export type AbilityOption = Pick<SpeciesAbility, "slot" | "name" | "hidden">;
 
+/** One of the Pokémon's own slots, or any ability by name (randomizers). */
+export type AbilityChoice = { slot: number } | { name: string };
+
+export const hasAbilities = (game: {
+	generation: number;
+	versionGroup: string;
+}) =>
+	game.generation >= FIRST_ABILITY_GENERATION &&
+	!NO_ABILITY_GAMES.has(game.versionGroup);
+
 /** The abilities a species (or form) can have in a game, in slot order. */
 export function abilitiesForGame(
 	abilities: SpeciesAbility[],
 	game: { generation: number; versionGroup: string },
 ): AbilityOption[] {
-	const { generation, versionGroup } = game;
-	if (
-		generation < FIRST_ABILITY_GENERATION ||
-		NO_ABILITY_GAMES.has(versionGroup)
-	) {
-		return [];
-	}
+	if (!hasAbilities(game)) return [];
+	const { generation } = game;
 	return abilities
 		.filter(
 			(a) =>

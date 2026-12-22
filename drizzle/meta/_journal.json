@@ -64,6 +64,13 @@
       "when": 1797972261927,
       "tag": "0008_natures_abilities",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1797973303139,
+      "tag": "0009_custom_abilities",
+      "breakpoints": true
     }
   ]
 }

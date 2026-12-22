@@ -534,6 +534,28 @@ async function fetchSpecies() {
 	return { species: rows, forms: forms.sort((a, b) => a.id - b.id) };
 }
 
+/** Every main-series ability, including ones only Megas have. */
+async function fetchAbilities() {
+	const list = await getJson<{ results: NamedRef[] }>(
+		`${API}/ability?limit=1000`,
+	);
+	const abilities = await mapLimit(
+		list.results,
+		(a) =>
+			getJson<{
+				id: number;
+				name: string;
+				names: LocalizedName[];
+				is_main_series: boolean;
+			}>(a.url),
+		"abilities",
+	);
+	return abilities
+		.filter((a) => a.is_main_series)
+		.map((a) => ({ id: a.id, name: englishName(a.names, a.name) }))
+		.sort((a, b) => a.id - b.id);
+}
+
 async function fetchLocations(gameSlugs: Set<string>) {
 	const list = await getJson<{ results: NamedRef[] }>(
 		`${API}/location-area?limit=5000`,
@@ -630,6 +652,10 @@ async function main() {
 		forms.map(({ sprite: _, ...f }) => f),
 	);
 
+	console.log("Fetching abilities…");
+	const abilities = await fetchAbilities();
+	await writeOut("abilities", abilities);
+
 	console.log("Fetching locations…");
 	const locations = await fetchLocations(new Set(games.map((g) => g.slug)));
 	await writeOut("locations", locations);
@@ -642,7 +668,7 @@ async function main() {
 	]);
 
 	console.log(
-		`Done: ${games.length} games, ${species.length} species, ${forms.length} forms, ${locations.length} locations`,
+		`Done: ${games.length} games, ${species.length} species, ${forms.length} forms, ${abilities.length} abilities, ${locations.length} locations`,
 	);
 }
 

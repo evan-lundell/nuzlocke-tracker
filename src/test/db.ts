@@ -173,6 +173,13 @@ export const fixture = {
 			types: ["dark", "normal"],
 		},
 	],
+	abilities: [
+		{ id: 62, name: "Guts" },
+		{ id: 25, name: "Wonder Guard" },
+		// two abilities share this name
+		{ id: 266, name: "As One" },
+		{ id: 267, name: "As One" },
+	],
 	locations: [
 		{ slug: "kanto-route-1", name: "Route 1", games: ["firered", "leafgreen"] },
 		{ slug: "kanto-route-2", name: "Route 2", games: ["firered", "leafgreen"] },
