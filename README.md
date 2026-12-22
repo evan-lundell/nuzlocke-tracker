@@ -41,6 +41,10 @@ Alternate forms that change a Pokémon's types or base stats are included: regio
 
 PokeAPI has no location data for Brilliant Diamond/Shining Pearl, Legends: Arceus, Scarlet/Violet or Legends: Z-A. Those games start with only Starter until you add locations on the Locations page.
 
+### Natures and abilities
+
+Open **Info** on a Pokémon in the Team tab to record its nature and ability. Only abilities the Pokémon can have in the run's game are offered (Gengar has Levitate through Gen 6, Cursed Body after), and games without natures or abilities don't ask. The ability follows its slot when the Pokémon evolves, as it does in the games. Changing the Pokémon on the Encounters tab clears its ability.
+
 ### Locations admin
 
 The **Locations** page (header link, or "Edit locations" on a run's Encounters tab) manages each game's location list for all runs of that game:

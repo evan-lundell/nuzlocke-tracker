@@ -66,6 +66,17 @@ export type EvolutionMethod = {
 	minDamageTaken?: number;
 };
 
+/** One ability slot of a species or form, for the generations it applies to. */
+export type SpeciesAbility = {
+	// 1 or 2, or 3 for the hidden ability
+	slot: number;
+	name: string;
+	hidden: boolean;
+	// only set when the slot changed between generations (Gengar lost Levitate)
+	minGeneration?: number;
+	maxGeneration?: number;
+};
+
 export const species = sqliteTable("species", {
 	id: integer("id").primaryKey(), // national dex number
 	slug: text("slug").notNull().unique(),
@@ -76,6 +87,11 @@ export const species = sqliteTable("species", {
 	// how to evolve into this species, across games; empty for base forms
 	evolutionMethods: text("evolution_methods", { mode: "json" })
 		.$type<EvolutionMethod[]>()
+		.notNull()
+		.default([]),
+	// abilities of the default form, across games
+	abilities: text("abilities", { mode: "json" })
+		.$type<SpeciesAbility[]>()
 		.notNull()
 		.default([]),
 	// base stats of the default form, as of the latest games
@@ -104,6 +120,10 @@ export const speciesForms = sqliteTable(
 		// "Heat Rotom", "Alolan Form", "Sky Forme"
 		formName: text("form_name").notNull(),
 		types: text("types", { mode: "json" }).$type<string[]>().notNull(),
+		abilities: text("abilities", { mode: "json" })
+			.$type<SpeciesAbility[]>()
+			.notNull()
+			.default([]),
 		hp: integer("hp"),
 		attack: integer("attack"),
 		defense: integer("defense"),
@@ -196,6 +216,11 @@ export const encounters = sqliteTable(
 		// the one type that counts for the no-duplicate-types party rule; must be
 		// one of the species' types, only set when outcome = caught
 		ruleType: text("rule_type"),
+		// The slot rather than the ability itself, so it carries over when the
+		// Pokémon evolves, like in the games. Only set when outcome = caught.
+		abilitySlot: integer("ability_slot"),
+		// a name from NATURES, only set when outcome = caught
+		nature: text("nature"),
 		causeOfDeath: text("cause_of_death").notNull().default(""),
 		createdAt: integer("created_at", { mode: "timestamp" })
 			.notNull()

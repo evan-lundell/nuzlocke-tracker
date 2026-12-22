@@ -18,6 +18,7 @@ import {
 	setBattleCompleted,
 	setPokemonForm,
 	setPokemonState,
+	setPokemonTraits,
 } from "./encounters.server";
 import { createRun, deleteRun, listRuns } from "./runs.server";
 
@@ -504,6 +505,95 @@ describe("resolveRuleType", () => {
 	});
 });
 
+describe("setPokemonTraits", () => {
+	const catchRattata = () => {
+		const { db, runId } = setup();
+		const locationId =
+			listRunLocations(db, runId).find((l) => l.locationName === "Route 1")
+				?.locationId ?? 0;
+		const save = (changes: Partial<Parameters<typeof saveEncounter>[1]> = {}) =>
+			saveEncounter(db, {
+				runId,
+				locationId,
+				speciesId: 19,
+				nickname: "",
+				outcome: "caught",
+				...changes,
+			});
+		save();
+		const mon = () => listCaught(db, runId)[0];
+		return { db, runId, save, mon };
+	};
+
+	it("records each trait on its own and keeps them when re-saving", () => {
+		const { db, runId, save, mon } = catchRattata();
+		expect(mon()).toMatchObject({ ability: null, nature: null });
+		const encounterId = mon().id;
+		setPokemonTraits(db, { encounterId, abilitySlot: 2 });
+		setPokemonTraits(db, { encounterId, nature: "Jolly" });
+		save({ nickname: "Rat" });
+		expect(mon()).toMatchObject({
+			nickname: "Rat",
+			ability: "Guts",
+			abilitySlot: 2,
+			nature: "Jolly",
+		});
+		expect(exportEncounters(db, runId).encounters[0]).toMatchObject({
+			ability: "Guts",
+			nature: "Jolly",
+		});
+
+		setPokemonTraits(db, { encounterId, abilitySlot: null });
+		expect(mon()).toMatchObject({ ability: null, nature: "Jolly" });
+	});
+
+	it("carries the ability slot through evolution", () => {
+		const { db, mon } = catchRattata();
+		const encounterId = mon().id;
+		setPokemonTraits(db, { encounterId, abilitySlot: 2, nature: "Jolly" });
+		evolvePokemon(db, { encounterId, speciesId: 20, ruleType: null });
+		expect(mon()).toMatchObject({ ability: "Hustle", nature: "Jolly" });
+	});
+
+	it("clears what no longer applies when the encounter changes", () => {
+		const { db, save, mon } = catchRattata();
+		const traits = { abilitySlot: 2, nature: "Jolly" };
+		setPokemonTraits(db, { encounterId: mon().id, ...traits });
+		save({ formId: 10193 });
+		expect(mon()).toMatchObject({ ability: null, nature: "Jolly" });
+
+		save();
+		setPokemonTraits(db, { encounterId: mon().id, ...traits });
+		save({ outcome: "failed" });
+		save();
+		expect(mon()).toMatchObject({ ability: null, nature: null });
+	});
+
+	it("uses the form's abilities", () => {
+		const { save, mon } = catchRattata();
+		save({ formId: 10193 });
+		expect(mon().abilities.map((a) => a.name)).toEqual(["Gluttony"]);
+	});
+
+	it("rejects abilities not in this game, unknown natures and non-catches", () => {
+		const { db, runId, save, mon } = catchRattata();
+		save({ speciesId: 16 });
+		const encounterId = mon().id;
+		// Tangled Feet arrived in gen 4; FireRed is gen 3
+		expect(() => setPokemonTraits(db, { encounterId, abilitySlot: 2 })).toThrow(
+			/ability/,
+		);
+		expect(() =>
+			setPokemonTraits(db, { encounterId, nature: "Grumpy" }),
+		).toThrow("Unknown nature");
+		save({ outcome: "failed" });
+		expect(listCaught(db, runId)).toEqual([]);
+		expect(() =>
+			setPokemonTraits(db, { encounterId, nature: "Jolly" }),
+		).toThrow(/Only caught/);
+	});
+});
+
 describe("exportEncounters", () => {
 	const locationId = (
 		db: ReturnType<typeof testDb>,
@@ -539,6 +629,8 @@ describe("exportEncounters", () => {
 				location: "Route 1",
 				speciesName: "Pidgey",
 				types: ["normal", "flying"],
+				ability: null,
+				nature: null,
 				nickname: "Birdie",
 				outcome: "caught",
 				state: "box",
@@ -550,6 +642,8 @@ describe("exportEncounters", () => {
 				location: "Route 2",
 				speciesName: null,
 				types: null,
+				ability: null,
+				nature: null,
 				nickname: "",
 				outcome: "missed",
 				state: null,
