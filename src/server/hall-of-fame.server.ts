@@ -29,6 +29,7 @@ export function enterHallOfFame(db: Db, runId: number) {
 		.map((m) => ({
 			speciesId: m.speciesId,
 			formId: m.formId,
+			shiny: m.shiny,
 			speciesName: m.speciesName,
 			nickname: m.nickname,
 			types: m.types ?? [],

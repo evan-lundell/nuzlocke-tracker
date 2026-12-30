@@ -41,6 +41,7 @@ export function SpeciesPicker({
 	species,
 	value,
 	formId = null,
+	shiny,
 	onChange,
 	disabled,
 	dupeOf,
@@ -48,6 +49,8 @@ export function SpeciesPicker({
 	species: SpeciesOption[];
 	value: number | null;
 	formId?: number | null;
+	/** Shows the chosen Pokémon's shiny sprite */
+	shiny?: boolean;
 	/** formId is null for the species' default form */
 	onChange: (id: number | null, formId: number | null) => void;
 	disabled?: boolean;
@@ -86,6 +89,7 @@ export function SpeciesPicker({
 								<Sprite
 									speciesId={selected.id}
 									formId={selected.formId}
+									shiny={shiny}
 									name={selected.name}
 									className="-my-2 -ml-2 size-8"
 								/>

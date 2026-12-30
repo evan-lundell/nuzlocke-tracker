@@ -83,6 +83,7 @@ describe("hall of fame", () => {
 			{
 				speciesId: 16,
 				formId: null,
+				shiny: false,
 				speciesName: "Pidgey",
 				nickname: "Birdie",
 				types: ["normal", "flying"],
@@ -91,6 +92,7 @@ describe("hall of fame", () => {
 			{
 				speciesId: 129,
 				formId: null,
+				shiny: false,
 				speciesName: "Magikarp",
 				nickname: "Splash",
 				types: ["water"],

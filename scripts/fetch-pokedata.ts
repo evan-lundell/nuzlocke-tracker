@@ -18,6 +18,8 @@ import type { EvolutionMethod, SpeciesAbility } from "../src/db/schema";
 const API = "https://pokeapi.co/api/v2";
 const SPRITE_URL = (id: number) =>
 	`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
+const SHINY_SPRITE_URL = (id: number) =>
+	`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/${id}.png`;
 
 // Forms that only exist during battle (or as event gimmicks), which a run never
 // keeps between fights. PokeAPI flags most as battle-only; these catch the rest
@@ -29,6 +31,7 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const CACHE_DIR = path.join(ROOT, ".cache/pokeapi");
 const OUT_DIR = path.join(ROOT, "data/pokedata");
 const SPRITE_DIR = path.join(ROOT, "public/sprites");
+const SHINY_SPRITE_DIR = path.join(SPRITE_DIR, "shiny");
 const CONCURRENCY = 12;
 
 // Versions that aren't nuzlocke-able main-series games
@@ -236,7 +239,7 @@ type PokemonFormJson = {
 	types: { slot: number; type: NamedRef }[];
 	names: LocalizedName[];
 	form_names: LocalizedName[];
-	sprites: { front_default: string | null };
+	sprites: { front_default: string | null; front_shiny: string | null };
 };
 
 export type FormJson = {
@@ -250,6 +253,7 @@ export type FormJson = {
 	types: string[];
 	abilities: SpeciesAbility[];
 	sprite: string | null;
+	shinySprite: string | null;
 } & Stats;
 
 const toStats = (pokemon: PokemonJson) =>
@@ -353,6 +357,7 @@ async function fetchForms(
 				types,
 				abilities,
 				sprite: form.sprites.front_default,
+				shinySprite: form.sprites.front_shiny,
 				...stats,
 			});
 		}
@@ -609,12 +614,15 @@ async function fetchLocations(gameSlugs: Set<string>) {
 	return locations.sort((a, b) => a.slug.localeCompare(b.slug));
 }
 
-async function downloadSprites(sprites: { id: number; url: string }[]) {
+async function downloadSprites(
+	dir: string,
+	sprites: { id: number; url: string }[],
+) {
 	let missing = 0;
 	await mapLimit(
 		sprites,
 		async ({ id, url }) => {
-			const file = path.join(SPRITE_DIR, `${id}.png`);
+			const file = path.join(dir, `${id}.png`);
 			if (existsSync(file)) return;
 			const res = await fetch(url);
 			if (!res.ok) {
@@ -638,7 +646,7 @@ async function writeOut(name: string, data: unknown) {
 async function main() {
 	await mkdir(CACHE_DIR, { recursive: true });
 	await mkdir(OUT_DIR, { recursive: true });
-	await mkdir(SPRITE_DIR, { recursive: true });
+	await mkdir(SHINY_SPRITE_DIR, { recursive: true });
 
 	console.log("Fetching games…");
 	const games = await fetchGames();
@@ -649,7 +657,7 @@ async function main() {
 	await writeOut("species", species);
 	await writeOut(
 		"forms",
-		forms.map(({ sprite: _, ...f }) => f),
+		forms.map(({ sprite: _, shinySprite: __, ...f }) => f),
 	);
 
 	console.log("Fetching abilities…");
@@ -662,9 +670,16 @@ async function main() {
 
 	console.log("Downloading sprites…");
 	// Form sprites share the folder: form ids start above every species id
-	await downloadSprites([
+	await downloadSprites(SPRITE_DIR, [
 		...species.map((s) => ({ id: s.id, url: SPRITE_URL(s.id) })),
 		...forms.flatMap((f) => (f.sprite ? [{ id: f.id, url: f.sprite }] : [])),
+	]);
+	console.log("Downloading shiny sprites…");
+	await downloadSprites(SHINY_SPRITE_DIR, [
+		...species.map((s) => ({ id: s.id, url: SHINY_SPRITE_URL(s.id) })),
+		...forms.flatMap((f) =>
+			f.shinySprite ? [{ id: f.id, url: f.shinySprite }] : [],
+		),
 	]);
 
 	console.log(

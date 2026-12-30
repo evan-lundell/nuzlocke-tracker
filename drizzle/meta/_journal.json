@@ -71,6 +71,13 @@
       "when": 1797973303139,
       "tag": "0009_custom_abilities",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1798667741157,
+      "tag": "0010_shiny",
+      "breakpoints": true
     }
   ]
 }
