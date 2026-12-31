@@ -230,6 +230,8 @@ export const encounters = sqliteTable(
 		customAbility: text("custom_ability"),
 		// a name from NATURES, only set when outcome = caught
 		nature: text("nature"),
+		// only true when outcome = caught
+		shiny: integer("shiny", { mode: "boolean" }).notNull().default(false),
 		causeOfDeath: text("cause_of_death").notNull().default(""),
 		createdAt: integer("created_at", { mode: "timestamp" })
 			.notNull()
@@ -258,6 +260,8 @@ export type HallOfFameMember = {
 	speciesId: number | null;
 	// missing in entries saved before forms existed
 	formId?: number | null;
+	// missing in entries saved before shinies were tracked
+	shiny?: boolean;
 	// the form's name when it has one ("Heat Rotom")
 	speciesName: string | null;
 	nickname: string;

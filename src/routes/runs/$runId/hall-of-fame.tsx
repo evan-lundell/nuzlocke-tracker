@@ -90,6 +90,7 @@ function HallOfFamePage() {
 									<Sprite
 										speciesId={m.speciesId}
 										formId={m.formId}
+										shiny={m.shiny}
 										name={m.speciesName}
 									/>
 									<span className="text-sm font-medium">
@@ -251,6 +252,7 @@ function Ceremony({
 						<Sprite
 							speciesId={current.speciesId}
 							formId={current.formId}
+							shiny={current.shiny}
 							name={current.speciesName}
 							className="relative size-48 sm:size-64"
 						/>
@@ -279,6 +281,7 @@ function Ceremony({
 								<Sprite
 									speciesId={m.speciesId}
 									formId={m.formId}
+									shiny={m.shiny}
 									name={m.speciesName}
 									className="size-20 sm:size-32"
 								/>

@@ -1,0 +1,1 @@
+ALTER TABLE `encounters` ADD `shiny` integer DEFAULT false NOT NULL;

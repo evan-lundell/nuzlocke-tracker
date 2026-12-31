@@ -602,6 +602,30 @@ describe("setPokemonTraits", () => {
 		).toThrow("Unknown ability");
 	});
 
+	it("stays shiny through re-saving and evolution, until it's not a catch", () => {
+		const { db, runId, save, mon } = catchRattata();
+		const encounterId = mon().id;
+		expect(mon().shiny).toBe(false);
+		setPokemonTraits(db, { encounterId, shiny: true });
+		setPokemonTraits(db, { encounterId, nature: "Jolly" });
+		save({ nickname: "Rat" });
+		evolvePokemon(db, { encounterId, speciesId: 20, ruleType: null });
+		expect(mon()).toMatchObject({ shiny: true, nature: "Jolly" });
+		expect(exportEncounters(db, runId).encounters[0].shiny).toBe(true);
+		expect(
+			listRunLocations(db, runId).find((l) => l.encounterId === encounterId)
+				?.shiny,
+		).toBe(true);
+
+		setPokemonTraits(db, { encounterId, shiny: false });
+		expect(mon()).toMatchObject({ shiny: false, nature: "Jolly" });
+
+		setPokemonTraits(db, { encounterId, shiny: true });
+		save({ outcome: "failed" });
+		save();
+		expect(mon().shiny).toBe(false);
+	});
+
 	it("lists each ability name once", () => {
 		expect(listAbilities(testDb())).toEqual(["As One", "Guts", "Wonder Guard"]);
 	});
@@ -668,6 +692,7 @@ describe("exportEncounters", () => {
 				types: ["normal", "flying"],
 				ability: null,
 				nature: null,
+				shiny: false,
 				nickname: "Birdie",
 				outcome: "caught",
 				state: "box",
@@ -681,6 +706,7 @@ describe("exportEncounters", () => {
 				types: null,
 				ability: null,
 				nature: null,
+				shiny: false,
 				nickname: "",
 				outcome: "missed",
 				state: null,

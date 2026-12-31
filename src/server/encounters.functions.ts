@@ -106,6 +106,7 @@ export const setPokemonTraitsFn = createServerFn({ method: "POST" })
 				.nullable()
 				.optional(),
 			nature: z.string().nullable().optional(),
+			shiny: z.boolean().optional(),
 		}),
 	)
 	.handler(({ data }) => setPokemonTraits(getDb(), data));

@@ -22,6 +22,7 @@ import {
 import { methodsForGame } from "#/lib/evolution-methods";
 import { CHANGEABLE_FORM_SPECIES, formSuffix } from "#/lib/forms";
 import { hasNatures, NATURES } from "#/lib/natures";
+import { hasShinies } from "#/lib/shiny";
 import { getRun } from "./runs.server";
 
 export const PARTY_SIZE = 6;
@@ -126,6 +127,7 @@ export function listRunLocations(db: Db, runId: number) {
 			encounterId: encounters.id,
 			speciesId: encounters.speciesId,
 			formId: encounters.formId,
+			shiny: encounters.shiny,
 			speciesName: species.name,
 			speciesTypes: species.types,
 			formName: speciesForms.name,
@@ -202,6 +204,7 @@ export function listCaught(db: Db, runId: number) {
 			abilitySlot: encounters.abilitySlot,
 			customAbility: encounters.customAbility,
 			nature: encounters.nature,
+			shiny: encounters.shiny,
 			hp: species.hp,
 			attack: species.attack,
 			defense: species.defense,
@@ -274,6 +277,7 @@ export function listCaught(db: Db, runId: number) {
 			ability: customAbility ?? ability?.name ?? null,
 			hasAbility: hasAbilities(game),
 			hasNature: hasNatures(game.generation),
+			hasShiny: hasShinies(game.generation),
 			// forms it can switch between outside battle, default first; empty
 			// when its form is fixed
 			forms:
@@ -335,6 +339,7 @@ export function exportEncounters(db: Db, runId: number) {
 			abilitySlot: encounters.abilitySlot,
 			customAbility: encounters.customAbility,
 			nature: encounters.nature,
+			shiny: encounters.shiny,
 			nickname: encounters.nickname,
 			outcome: encounters.outcome,
 			state: encounters.state,
@@ -459,6 +464,7 @@ export function saveEncounter(
 		// Set from the Team tab, so leave them alone (undefined) unless they no
 		// longer apply: another species or form has its own abilities
 		nature: state ? undefined : null,
+		shiny: state ? undefined : false,
 		abilitySlot: keepAbility ? undefined : null,
 		customAbility: keepAbility ? undefined : null,
 	};
@@ -696,7 +702,7 @@ export function setPokemonForm(
 }
 
 /**
- * Records a caught Pokémon's ability and/or nature. Fields left out are
+ * Records a caught Pokémon's ability, nature and/or shininess. Fields left out are
  * unchanged; null clears one. An ability is one of the Pokémon's own slots, or
  * any ability by name for runs that randomize them.
  */
@@ -706,6 +712,7 @@ export function setPokemonTraits(
 		encounterId: number;
 		ability?: AbilityChoice | null;
 		nature?: string | null;
+		shiny?: boolean;
 	},
 ) {
 	const enc = db
@@ -722,9 +729,9 @@ export function setPokemonTraits(
 		.get();
 	if (!enc) throw new Error("Encounter not found");
 	if (enc.outcome !== "caught") {
-		throw new Error("Only caught Pokémon have an ability and nature");
+		throw new Error("Only caught Pokémon can have these details");
 	}
-	const { ability, nature } = input;
+	const { ability, nature, shiny } = input;
 	const abilitySlot = ability && "slot" in ability ? ability.slot : null;
 	const customAbility = ability && "name" in ability ? ability.name : null;
 	const game = requireRunGame(db, enc.runId);
@@ -759,10 +766,15 @@ export function setPokemonTraits(
 		}
 	}
 
-	if (ability !== undefined || nature !== undefined) {
+	if (shiny && !hasShinies(game.generation)) {
+		throw new Error("This game doesn't have shiny Pokémon");
+	}
+
+	if (ability !== undefined || nature !== undefined || shiny !== undefined) {
 		db.update(encounters)
 			.set({
 				nature,
+				shiny,
 				...(ability !== undefined && { abilitySlot, customAbility }),
 			})
 			.where(eq(encounters.id, input.encounterId))

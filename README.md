@@ -23,7 +23,7 @@ Schema changes: edit `src/db/schema.ts`, then run `pnpm db:generate --name <chan
 - `src/server/*.functions.ts` — `createServerFn` wrappers called by routes
 - `src/db/` — schema, connection, and the reference-data seeder
 - `data/pokedata/` — bundled games/species/locations JSON (generated)
-- `public/sprites/` — bundled sprites (generated)
+- `public/sprites/` — bundled sprites, with shiny ones in `shiny/` (generated)
 
 ## Pokémon data
 
@@ -49,6 +49,10 @@ Open **Info** on a Pokémon in the Team tab to record its nature and ability. Ga
 - **Any ability** lists every ability in the series, for runs with randomized abilities. It stays the same when the Pokémon evolves, so pick again if your randomizer changes it.
 
 Changing the Pokémon on the Encounters tab clears its ability.
+
+### Shiny Pokémon
+
+Caught a shiny? Tick **Shiny** under **Info** on the Team tab. It gets a star on the Team tab, uses its shiny sprite everywhere (including the Hall of Fame), and stays shiny when it evolves or changes form. Gen 1 games don't have shinies, so they don't ask.
 
 ### Locations admin
 

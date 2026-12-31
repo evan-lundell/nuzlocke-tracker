@@ -301,6 +301,7 @@ function EncounterRow({
 				species={species}
 				value={speciesId}
 				formId={formId}
+				shiny={row.shiny ?? false}
 				dupeOf={dupeOf}
 				onChange={(id, form) => {
 					const nextOutcome = outcome ?? (id ? "caught" : null);

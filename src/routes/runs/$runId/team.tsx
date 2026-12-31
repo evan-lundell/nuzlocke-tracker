@@ -7,6 +7,7 @@ import {
 	RefreshCwIcon,
 	SkullIcon,
 	SparklesIcon,
+	StarIcon,
 	UsersIcon,
 } from "lucide-react";
 import { useRef, useState } from "react";
@@ -200,11 +201,15 @@ function MonCard({
 				<Sprite
 					speciesId={mon.speciesId}
 					formId={mon.formId}
+					shiny={mon.shiny}
 					name={mon.speciesName}
 					className={mon.state === "dead" ? "grayscale" : undefined}
 				/>
 				<div className="min-w-0 flex-1">
-					<div className="truncate font-medium">{title}</div>
+					<div className="flex items-center gap-1 font-medium">
+						<span className="truncate">{title}</span>
+						{mon.shiny && <ShinyStar />}
+					</div>
 					<div className="truncate text-xs text-muted-foreground">
 						{mon.nickname && mon.speciesName ? `${mon.speciesName} · ` : ""}
 						{mon.locationName}
@@ -288,6 +293,16 @@ function MonCard({
 	);
 }
 
+function ShinyStar() {
+	return (
+		<StarIcon
+			role="img"
+			aria-label="Shiny"
+			className="size-3.5 shrink-0 fill-yellow-400 text-yellow-500"
+		/>
+	);
+}
+
 function EvolveDialog({
 	mon,
 	pending,
@@ -355,7 +370,12 @@ function EvolveDialog({
 										key(o) === targetKey && "border-foreground/70 bg-accent",
 									)}
 								>
-									<Sprite speciesId={o.id} formId={o.formId} name={o.name} />
+									<Sprite
+										speciesId={o.id}
+										formId={o.formId}
+										shiny={mon?.shiny}
+										name={o.name}
+									/>
 									<span className="min-w-0">
 										<span className="block truncate">{o.name}</span>
 										<EvolutionHint evolution={o} />
@@ -372,6 +392,7 @@ function EvolveDialog({
 									<Sprite
 										speciesId={target.id}
 										formId={target.formId}
+										shiny={mon?.shiny}
 										name={target.name}
 									/>
 									<span>
@@ -471,7 +492,7 @@ const NOT_SET = "none";
 function TraitsSection({ mon }: { mon: Mon }) {
 	const { abilities } = Route.useLoaderData();
 	const [setTraits, pending] = useAction(useServerFn(setPokemonTraitsFn));
-	if (!mon.hasNature && !mon.hasAbility) return null;
+	if (!mon.hasNature && !mon.hasAbility && !mon.hasShiny) return null;
 
 	return (
 		<section className="grid grid-cols-2 gap-2">
@@ -519,6 +540,21 @@ function TraitsSection({ mon }: { mon: Mon }) {
 					/>
 				</div>
 			)}
+			{mon.hasShiny && (
+				<label className="col-span-2 flex w-fit items-center gap-2 text-sm">
+					<input
+						type="checkbox"
+						checked={mon.shiny}
+						disabled={pending}
+						onChange={(e) =>
+							setTraits({
+								data: { encounterId: mon.id, shiny: e.target.checked },
+							})
+						}
+					/>
+					Shiny
+				</label>
+			)}
 		</section>
 	);
 }
@@ -548,6 +584,7 @@ function InfoDialog({
 						<Sprite
 							speciesId={mon?.speciesId ?? null}
 							formId={mon?.formId}
+							shiny={mon?.shiny}
 							name={mon?.speciesName}
 						/>
 						<span className="min-w-0">
@@ -620,7 +657,12 @@ function InfoDialog({
 									key={`${e.id}:${e.formId}`}
 									className="flex items-center gap-2 text-sm"
 								>
-									<Sprite speciesId={e.id} formId={e.formId} name={e.name} />
+									<Sprite
+										speciesId={e.id}
+										formId={e.formId}
+										shiny={mon.shiny}
+										name={e.name}
+									/>
 									<span className="min-w-0">
 										<span className="block">{e.name}</span>
 										<EvolutionHint evolution={e} />
@@ -709,6 +751,7 @@ function FormDialog({
 								<Sprite
 									speciesId={mon?.speciesId ?? null}
 									formId={o.id}
+									shiny={mon?.shiny}
 									name={o.name}
 								/>
 								<span className="min-w-0 space-y-1">

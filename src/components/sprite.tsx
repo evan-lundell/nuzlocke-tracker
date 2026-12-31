@@ -1,32 +1,34 @@
+import { spriteUrls } from "#/lib/sprites";
 import { cn } from "#/lib/utils";
 
 export function Sprite({
 	speciesId,
 	formId,
+	shiny,
 	name,
 	className,
 }: {
 	speciesId: number | null;
-	// an alternate form's sprite, falling back to the species' if it's missing
 	formId?: number | null;
+	shiny?: boolean;
 	name?: string | null;
 	className?: string;
 }) {
 	if (!speciesId) {
 		return <div className={cn("size-10 shrink-0", className)} />;
 	}
-	const fallback = `/sprites/${speciesId}.png`;
+	const urls = spriteUrls({ speciesId, formId, shiny });
 	return (
 		<img
-			// a new form remounts, so a fallback from the last one doesn't stick
-			key={formId ?? speciesId}
-			src={formId ? `/sprites/${formId}.png` : fallback}
+			// a new sprite remounts, so a fallback from the last one doesn't stick
+			key={urls[0]}
+			src={urls[0]}
 			alt={name ?? ""}
 			loading="lazy"
 			onError={(e) => {
-				if (!e.currentTarget.src.endsWith(fallback)) {
-					e.currentTarget.src = fallback;
-				}
+				const img = e.currentTarget;
+				const next = urls[urls.findIndex((u) => img.src.endsWith(u)) + 1];
+				if (next) img.src = next;
 			}}
 			className={cn("size-10 shrink-0 [image-rendering:pixelated]", className)}
 		/>

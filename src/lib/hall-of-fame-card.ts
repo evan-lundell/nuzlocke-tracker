@@ -1,5 +1,6 @@
 import { TYPE_COLORS } from "#/components/type-badge";
 import type { HallOfFameMember } from "#/db/schema";
+import { spriteUrls } from "./sprites";
 
 export const CARD_WIDTH = 1200;
 export const CARD_HEIGHT = 840;
@@ -264,12 +265,13 @@ export async function drawHallOfFameCard(
 ) {
 	const sprites = await Promise.all(
 		info.members.map(async (m) => {
-			if (!m.speciesId) return null;
-			// a form's sprite, or the species' if that one is missing
-			const form = m.formId
-				? await loadImage(`/sprites/${m.formId}.png`)
-				: null;
-			return form ?? loadImage(`/sprites/${m.speciesId}.png`);
+			const { speciesId, formId, shiny } = m;
+			if (!speciesId) return null;
+			for (const url of spriteUrls({ speciesId, formId, shiny })) {
+				const img = await loadImage(url);
+				if (img) return img;
+			}
+			return null;
 		}),
 	);
 	canvas.width = CARD_WIDTH;
